@@ -29,6 +29,8 @@ if(!APERTO){let sv=false;try{sv=sessionStorage.getItem('tribeVedi')==='1'}catch(
 </script>
 <style>
 .soon{display:none}
+.ig{display:inline-flex;align-items:center;gap:8px;margin-top:18px;min-height:44px;padding:6px 16px;border:1px solid rgba(227,194,127,.35);border-radius:40px;color:var(--gold,#e3c27f);text-decoration:none;font:500 13px Montserrat,sans-serif;letter-spacing:.08em}
+.ig svg{width:18px;height:18px}.ig:hover,.ig:focus-visible{border-color:#e3c27f}
 .hero .orn{position:relative;z-index:3;box-sizing:content-box;padding:12px 0;margin:14px auto -12px}
 body.teaser>*:not(.hero):not(script):not(style){display:none!important}
 body.teaser .hero{min-height:100vh;min-height:100svh}
@@ -55,7 +57,7 @@ background:radial-gradient(ellipse 70% 55% at 50% 38%,#2a2114 0%,#14110d 55%,var
     <p>Qui, il resto può aspettare.</p>
     <svg class="orn" viewBox="0 0 180 18" aria-hidden="true"><path d="M0 9H70M110 9H180" stroke="#a8843f" stroke-width="1"/><path d="M90 1l8 8-8 8-8-8z" fill="none" stroke="#e3c27f"/><circle cx="90" cy="9" r="2" fill="#e3c27f"/></svg>
     <small>La carta completa</small>
-    <div class="soon"><b>Manca poco</b><span>La carta completa arriva con l'apertura.</span></div>
+    <div class="soon"><b>Manca poco</b><span>La carta completa arriva con l'apertura.</span><a class="ig" href="https://www.instagram.com/thetribe.uri/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>@thetribe.uri</a></div>
   </div>
   <span class="cue">Scorri ↓</span>
 </header>
@@ -310,6 +312,7 @@ footer img{width:140px;opacity:.85;margin-bottom:16px}
 <footer class="band">
   <img src="logo.png" alt="TRIBE">
   <p>Per informazioni su allergeni e intolleranze chiedi al personale.</p>
+  <a class="ig" href="https://www.instagram.com/thetribe.uri/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>Seguici su Instagram · @thetribe.uri</a>
 </footer>
 
 <script>
