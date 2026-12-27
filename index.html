@@ -513,7 +513,7 @@ x.strokeStyle='rgba('+p.c+','+(p.l*.95).toFixed(3)+')';x.lineWidth=2.2;x.beginPa
 if(t-start<7300*K)requestAnimationFrame(tick);else c.remove()};requestAnimationFrame(tick)})();
 </script>
 <script>
-(()=>{if(APERTO)return;const lg=document.querySelector('.hero img');let n=0,t=0;
+(()=>{if(APERTO)return;const lg=document.querySelector('.hero .orn');lg.style.touchAction='manipulation';let n=0,t=0;
 lg.addEventListener('click',()=>{const now=Date.now();if(now-t>1500)n=0;t=now;if(++n>=15){n=0;const on=document.body.classList.toggle('teaser');
 try{on?sessionStorage.removeItem('tribeVedi'):sessionStorage.setItem('tribeVedi','1')}catch(e){}window.scrollTo(0,0)}})})();
 </script>
