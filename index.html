@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIBE la carta</title>
+<meta name="claude:search" content="Carta digitale di un cocktail bar, da aprire dal telefono inquadrando un QR. Fondo nero e oro, con bicchieri disegnati per ogni cocktail, varianti di spritz e mule a tendina, una parete di bottiglie di gin e una selezione di rum, ognuno con una scheda completa che sale dal basso al tocco. Simile al menù di un bar d'hotel di lusso.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0c0b;--bg2:#161412;--card:#1c1916;--ink:#efe6d6;--mute:#a89d8b;--gold:#e3c27f;--gold2:#a8843f;--line:#3a3226}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;font-weight:300;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0;line-height:1.05}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.price{font-family:Montserrat,sans-serif;font-weight:500;color:var(--gold);white-space:nowrap;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<script>
+/* ===== APERTURA =====
+   false = si vede solo la copertina con "Manca poco." (per la bio prima dell'apertura).
+   true  = carta completa. Il giorno dell'apertura basta mettere true. */
+const APERTO=false;
+if(!APERTO){let sv=false;try{sv=sessionStorage.getItem('tribeVedi')==='1'}catch(e){}if(!sv)document.body.classList.add('teaser')}
+</script>
+<style>
+.soon{display:none}
+body.teaser>*:not(.hero):not(script):not(style){display:none!important}
+body.teaser .hero{min-height:100vh;min-height:100svh}
+body.teaser .hero small,body.teaser .cue{display:none}
+body.teaser .soon{display:block;margin-top:26px}
+.soon b{display:block;font:500 13px Montserrat,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.soon span{display:block;margin-top:10px;color:var(--mute);font-size:14px}
+</style>
+
+<style>
+.hero{min-height:min(88vh,760px);display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;
+background:radial-gradient(ellipse 70% 55% at 50% 38%,#2a2114 0%,#14110d 55%,var(--bg) 100%)}
+.hero::before{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,230,170,.08) 50%,transparent 58%);animation:sweep 7s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-35%)}60%,100%{transform:translateX(35%)}}
+.hero img{width:min(78vw,520px);height:auto;filter:drop-shadow(0 8px 30px rgba(227,194,127,.18))}
+.hero p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(20px,3vw,26px);color:var(--gold);margin:28px 0 0}
+.hero small{display:block;margin-top:10px;color:var(--mute);font-size:14px}
+.orn{width:180px;height:18px;margin:26px auto 0;display:block}
+.cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--mute);font-size:13px}
+</style>
+<header class="hero band">
+  <div>
+    <img src="logo.png" alt="TRIBE">
+    <p>Qui, il resto può aspettare.</p>
+    <svg class="orn" viewBox="0 0 180 18" aria-hidden="true"><path d="M0 9H70M110 9H180" stroke="#a8843f" stroke-width="1"/><path d="M90 1l8 8-8 8-8-8z" fill="none" stroke="#e3c27f"/><circle cx="90" cy="9" r="2" fill="#e3c27f"/></svg>
+    <small>La carta completa</small>
+    <div class="soon"><b>Manca poco</b><span>La carta completa arriva con l'apertura.</span></div>
+  </div>
+  <span class="cue">Scorri ↓</span>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(13,12,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .nb{max-width:1100px;margin:0 auto;padding:10px max(5vw,16px);position:relative}
+#mb{width:100%;display:flex;align-items:center;gap:12px;min-height:46px;padding:10px 18px;background:transparent;border:1px solid var(--line);border-radius:40px;color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+#mb:hover,#mb:focus-visible,#mb[aria-expanded="true"]{border-color:var(--gold);outline:none}
+#mb .ml{font:500 11px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+#mb b{flex:1;font:500 19px "Cormorant Garamond",Georgia,serif;letter-spacing:.02em}
+#mb .ch{color:var(--gold);transition:transform .25s}
+#mb[aria-expanded="true"] .ch{transform:rotate(180deg)}
+#nav{position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:100%;z-index:6;box-shadow:0 18px 40px rgba(0,0,0,.55);display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:-2px;padding:10px;border:1px solid var(--line);border-radius:18px;background:var(--card);max-height:70vh;overflow:auto}
+#nav[hidden]{display:none}
+#nav.up{top:auto;bottom:100%;margin:0 0 -2px}
+#nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:12px 16px;border:1px solid transparent;border-radius:12px;min-height:44px;display:flex;align-items:center}
+#nav a:hover,#nav a:focus-visible{border-color:var(--line);color:var(--gold);outline:none}
+#nav a.on{border-color:var(--gold2);color:var(--gold)}
+#nav .grp{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:12px 16px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer;text-align:left}
+#nav .grp span{color:var(--gold);transition:transform .25s}
+#nav .grp[aria-expanded="true"] span{transform:rotate(180deg)}
+#nav .grp:hover,#nav .grp:focus-visible{border-color:var(--line);color:var(--gold);outline:none}
+#nav .grp.on{border-color:var(--gold2);color:var(--gold)}
+#nav .dsub{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin:-2px 0 4px;padding:6px 0 6px 14px;border-left:1px solid var(--gold2)}
+#nav .dsub[hidden]{display:none}
+</style>
+<nav aria-label="Sezioni"><div class="nb">
+  <button id="mb" aria-expanded="false" aria-controls="nav"><span class="ml">Menu</span><b id="mcur">Caffetteria</b><span class="ch" aria-hidden="true">▾</span></button>
+  <div id="nav" hidden>
+  <a href="#caffetteria">Caffetteria</a><a href="#amari">Amari e liquori</a><a href="#bibite">Bibite e birre</a><a href="#vini">Vini</a><a href="#cocktail">Cocktail</a><a href="#analcolici">Analcolici</a><button type="button" class="grp" id="gd" aria-expanded="false" aria-controls="dsub">Distillati <span aria-hidden="true">▾</span></button><div class="dsub" id="dsub" hidden><a href="#gin">Gin</a><a href="#rum">Rum</a><a href="#whisky">Whisky</a><a href="#vodka">Vodka</a></div>
+  </div>
+</div></nav>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.head h2{font-size:clamp(38px,6vw,56px);color:var(--gold)}
+.head p{margin:0;color:var(--mute);font-size:14px;max-width:34ch}
+.ckg{margin-top:34px}.ckg:first-child{margin-top:4px}
+.ckt{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:0 0 2px;padding-bottom:10px;border-bottom:1px solid var(--gold2);font:500 13px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.ckt span{font:italic 400 17px/1.3 "Cormorant Garamond",Georgia,serif;letter-spacing:0;text-transform:none;color:var(--mute)}
+.ck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:2px 40px}
+.ck article{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.ck svg{width:64px;height:76px}
+.ck h3{font-size:22px;letter-spacing:.04em}
+.ck p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.vb{margin-top:8px;background:transparent;border:1px solid var(--gold2);color:var(--gold);border-radius:30px;padding:8px 14px;min-height:40px;font:500 13px Montserrat,sans-serif;cursor:pointer}
+.vb:hover,.vb:focus-visible{border-color:var(--gold);outline:none}
+.vl{grid-column:1/-1;display:none;margin:4px 0 2px 80px;border-left:1px solid var(--gold2);padding-left:16px}
+.open .vl{display:block}
+.vl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.vl b{font:500 18px "Cormorant Garamond",Georgia,serif;letter-spacing:.03em;display:block}
+.vl span{color:var(--mute);font-size:14px}
+@media(max-width:500px){.vl{margin-left:0}}
+</style>
+<style>
+.cf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.cf section{border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;background:var(--card)}
+.cf h3{font-size:24px;color:var(--gold);margin:0 0 2px}
+.cf .sub{color:var(--mute);font-size:13px;margin:0 0 10px}
+.cf .r{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.cf .r>div{flex:1;min-width:0}
+.cf .r b{font:500 15px Montserrat,sans-serif;letter-spacing:.04em}
+.cf .r span.ds{display:block;color:var(--mute);font-size:13px}
+.cf .tg{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;cursor:pointer;padding:0 0 12px}
+.cf .tg:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+.cf .tg .n{color:var(--mute);font-size:13px;margin-left:8px;font-family:Montserrat,sans-serif;letter-spacing:0}
+.cf .tg .ch{width:9px;height:9px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg) translateY(-3px);transition:transform .3s ease;flex:none}
+.cf .col.open .tg .ch{transform:rotate(225deg)}
+.cf .cb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.cf .col.open .cb{grid-template-rows:1fr}
+.cf .cb>div{overflow:hidden}
+.cf .col .cb .r{opacity:0;transition:opacity .25s ease}
+.cf .col.open .cb .r{opacity:1}
+.cf section.col{padding-bottom:8px}
+.cf .r .pp{text-align:right;white-space:nowrap}
+.cf .r .pp>span{display:block;line-height:1.5}
+.cf .r .pp small{margin-left:6px;color:var(--mute);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+</style>
+<section class="band" id="caffetteria">
+  <div class="wrap">
+    <div class="head"><h2>Caffetteria</h2><p>Caffè, latte, cioccolata e qualcosa di buono da mangiare. I prezzi per ora sono segnaposto.</p></div>
+    <div class="cf" id="cf"></div>
+  </div>
+</section>
+<section class="band" id="amari" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head"><h2>Amari e liquori</h2><p>Con il caffè o per chiudere. Lista in arrivo: per ora sono segnaposto.</p></div>
+    <div class="cf" id="am"></div>
+  </div>
+</section>
+<section class="band" id="bibite">
+  <div class="wrap">
+    <div class="head"><h2>Bibite e birre</h2><p>Bibite, aperitivi in bottiglia, succhi e birre. I prezzi per ora sono segnaposto.</p></div>
+    <div class="cf" id="bb"></div>
+  </div>
+</section>
+<section class="band" id="vini" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head"><h2>Vini</h2><p>Bianchi, rossi e bollicine, quasi tutti dalla Sardegna. I prezzi per ora sono segnaposto.</p></div>
+    <div class="cf" id="vn"></div>
+  </div>
+</section>
+<section class="band" id="cocktail">
+  <div class="wrap">
+    <div class="head"><h2>Cocktail</h2><p>I classici, fatti come si deve, e qualche idea nostra.</p></div>
+    <div id="ck"></div>
+  </div>
+</section>
+
+<section class="band" id="analcolici" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head"><h2>Analcolici</h2><p>Tutto il gusto, zero alcol.</p></div>
+    <div class="ck" id="vg"></div>
+  </div>
+</section>
+
+<style>
+#gin{background:linear-gradient(180deg,var(--bg) 0%,#12100c 100%)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;padding:8px 0 22px}
+@media(max-width:520px){.shelf{grid-template-columns:1fr 1fr;gap:10px}}
+.bt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px 14px;display:flex;flex-direction:column;position:relative;min-width:0}
+.bt[hidden]{display:none}
+.bt svg{width:100%;height:150px;display:block;margin-bottom:10px}
+.bt h3{font-size:19px;line-height:1.1;overflow-wrap:anywhere}
+.bt .or{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
+.bt p.d{margin:4px 0 10px;color:var(--mute);font-size:13px;flex:1}
+.fl{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.fl::-webkit-scrollbar{display:none}
+.fl button{flex:none;min-height:40px;padding:0 16px;border-radius:30px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 13px Montserrat,sans-serif;cursor:pointer}
+.fl button.on{background:var(--gold);border-color:var(--gold);color:#1a140c}
+.fl button span{opacity:.6;margin-left:6px}
+#sh h4{font:600 11px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+#sh .gt{background:rgba(227,194,127,.08);border:1px solid var(--gold2);border-radius:12px;padding:2px 14px 0;margin:16px 0 0}
+#sh .gt h4{border:0;padding-top:10px;margin-top:6px}
+img.ft{display:block;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+.rm img.ft{width:76px;height:150px}
+.bt img.ft{width:100%;height:150px;margin-bottom:10px}
+#sh img.ft{width:150px;height:240px}
+.off img.ft{filter:grayscale(1);opacity:.35}
+#sh.offs #shb img.ft{filter:grayscale(1);opacity:.4}
+#sh .ilw{display:flex;align-items:flex-end;justify-content:center;gap:6px}
+#sh .ilw img.ft{width:auto;height:230px}
+#sh .ilw img.gl{height:150px;width:auto;filter:hue-rotate(-38deg) saturate(1.3) drop-shadow(0 10px 14px rgba(0,0,0,.55));transition:filter 1.6s ease}
+#sh #shb.mix .ilw img.gl{filter:hue-rotate(62deg) saturate(1.5) brightness(1.08) drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+img.ft[src*="illusionist"]{filter:drop-shadow(0 0 10px rgba(227,194,127,.18)) drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+@media(min-width:521px){#sh .ilw{gap:2px}#sh .ilw img.ft{height:180px}#sh .ilw img.gl{height:112px}}
+.off{position:relative}
+.off svg{filter:grayscale(1);opacity:.35}
+.off h3,.off p,.off .price{opacity:.5}
+.na{display:inline-block;margin:6px 0 2px;padding:4px 10px;border:1px solid var(--gold2);border-radius:20px;color:var(--gold);font:500 11px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:1!important}
+#sh.offs #shb svg{filter:grayscale(1);opacity:.4}
+#sh .cs{color:var(--mute);font-size:12px}
+#sh .ph{font-size:12px;color:var(--mute);font-style:italic;margin:-6px 0 12px}
+#sh .sc{color:var(--ink);font-size:15px;line-height:1.55;margin:0 0 16px;opacity:.9}
+.bt .price{align-self:flex-start}
+.ill{cursor:pointer}
+.ill .liq{transition:fill 1.4s ease}
+.ill.mix .liq,#shb.mix .liq{fill:#e86fa8}
+#shb .liq{transition:fill 1.4s ease}
+.note{color:var(--mute);font-size:13px;margin:0}
+.bt{cursor:pointer;text-align:left;font:inherit;color:inherit}
+.bt:hover,.bt:focus-visible{border-color:var(--gold2);outline:none}
+.bt .more{font-size:12px;color:var(--gold);margin-top:8px}
+#sh{position:fixed;inset:0;z-index:20;display:none;place-items:end center;background:rgba(0,0,0,.6)}
+#sh.on{display:grid}
+#sh .in{width:min(100%,640px);max-height:92vh;overflow:auto;overscroll-behavior:contain;background:linear-gradient(170deg,#241e15,var(--card) 55%);border:1px solid var(--gold2);border-bottom:0;border-radius:20px 20px 0 0;padding:22px 22px 30px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 24px;align-items:start;position:relative;animation:up .3s ease}
+#sh #shb{grid-column:1;grid-row:2/4;position:sticky;top:0}
+#sh .sh-h{grid-column:2;grid-row:2;padding-right:40px}
+#sh .sh-r{grid-column:2;grid-row:3}
+#sh .fd{grid-column:1/-1;grid-row:4;position:sticky;bottom:-30px;height:56px;margin:-56px -22px -30px;background:linear-gradient(to bottom,rgba(28,25,22,0),#1c1916);pointer-events:none;transition:opacity .3s}
+#sh .in.end .fd{opacity:0}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+#sh .hd{grid-column:1/-1;justify-self:center;width:64px;height:28px;margin:-12px 0 -8px;border:0;background:transparent;cursor:grab;display:grid;place-items:center}
+#sh .hd::before{content:"";width:44px;height:5px;border-radius:3px;background:var(--gold2)}
+.rm article{cursor:pointer}.rm article:hover,.rm article:focus-visible{border-color:var(--gold);outline:none}
+.rm p.d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rm .more{font-size:12px;color:var(--gold);margin-left:12px}
+.rm .si{display:table;margin-top:10px;padding:3px 9px;border:1px solid var(--gold2);border-radius:20px;color:var(--gold);font:500 10px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#sh svg{width:150px;height:240px}
+#sh h3{font-size:32px;color:var(--gold);margin-top:8px}
+#sh .co{color:var(--gold);font-size:13px;margin:0}
+#sh .d{color:var(--ink);font-size:16px;margin:10px 0 16px}
+#sh dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 16px;font-size:14px}
+#sh dt{color:var(--mute)}
+#sh .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+#sh .tb{margin:4px 0 16px;background:var(--gold);color:#1a140c;border:0;border-radius:30px;padding:12px 18px;min-height:44px;font:500 14px Montserrat,sans-serif;cursor:pointer}
+@media(max-width:520px){#sh .in{grid-template-columns:minmax(0,1fr);gap:0;padding:22px 18px 30px;text-align:center}#sh #shb{grid-column:1;grid-row:2;position:static;justify-self:center;margin:10px 0 14px}#sh .sh-h{grid-column:1;grid-row:3;padding:0}#sh .sh-r{grid-column:1;grid-row:4}#sh .fd{grid-row:5;margin:-56px -18px -30px}#sh dl{text-align:left}}
+</style>
+<section class="band" id="gin">
+  <div class="wrap">
+    <div class="head"><h2>Gin</h2><div class="gh"><p>Dose 5 cl · prezzo a dose, tonica a parte. Scegli la tua bottiglia.</p><a class="tlk" href="#toniche">Scegli la tua tonica ↓</a></div></div>
+    <div class="fl" id="fl" role="group" aria-label="Filtra per provenienza"></div>
+    <div class="shelf" id="shelf"></div>
+    <p class="note">Tocca una bottiglia per la scheda completa. Le bottiglie sono disegni ispirati alle originali.</p>
+  </div>
+</section>
+
+<style>
+#toniche{background:var(--bg2)}
+.tn{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}
+.tn article{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.tn h3{font-size:20px}
+.tn p{margin:4px 0 10px;color:var(--mute);font-size:14px}
+.bub{display:flex;gap:4px;margin-bottom:12px}
+.gh{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.gh p{margin:0}
+.tlk{display:inline-flex;align-items:center;min-height:40px;padding:8px 18px;border:1px solid var(--gold2);border-radius:40px;color:var(--gold);text-decoration:none;font-size:14px;letter-spacing:.03em}
+.tlk:hover,.tlk:focus-visible{background:rgba(227,194,127,.1);outline:none}
+.bub i{width:8px;height:8px;border-radius:50%;border:1px solid var(--gold2)}
+.bub i.f{background:var(--gold)}
+</style>
+<section class="band" id="toniche" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head"><h2>Toniche</h2><p>Da abbinare al tuo gin: ogni gin ha la sua tonica consigliata.</p></div>
+    <div class="tn" id="tn"></div>
+  </div>
+</section>
+
+<style>
+.rm{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.rm article{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;padding:22px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,#211b13,var(--card) 60%)}
+.rm svg{width:76px;height:150px}
+.rm .co{font-size:13px;color:var(--gold);margin:0 0 6px}
+.rm h3{font-size:24px}
+.rm p.d{margin:8px 0 12px;color:var(--mute);font-size:14px}
+.rm .top{border-color:var(--gold2)}
+</style>
+<section class="band" id="rum">
+  <div class="wrap">
+    <div class="head"><h2>Rum</h2><p>Dose 5 cl · prezzo a dose. Dai Caraibi alle Filippine. Tocca un rum per la scheda completa.</p></div>
+    <div class="rm" id="rm"></div>
+  </div>
+</section>
+<section class="band" id="whisky" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head"><h2>Whisky</h2><p>Dose 4 cl · prezzo a dose. Selezione in arrivo: per ora sono segnaposto.</p></div>
+    <div class="cf" id="wk"></div>
+  </div>
+</section>
+<section class="band" id="vodka">
+  <div class="wrap">
+    <div class="head"><h2>Vodka</h2><p>Dose 4 cl · prezzo a dose. Selezione in arrivo: per ora sono segnaposto.</p></div>
+    <div class="cf" id="vk"></div>
+  </div>
+</section>
+<style>
+footer{text-align:center;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer img{width:140px;opacity:.85;margin-bottom:16px}
+</style>
+
+<div id="sh" role="dialog" aria-modal="true" aria-label="Scheda"><div class="in" id="shi"></div></div>
+<footer class="band">
+  <img src="logo.png" alt="TRIBE">
+  <p>Per informazioni su allergeni e intolleranze chiedi al personale.</p>
+</footer>
+
+<script>
+/* ===== BOTTIGLIE ESAURITE =====
+   Scrivi qui il nome esatto (come appare in carta) delle bottiglie finite.
+   Per rimetterle disponibili, cancella il nome. */
+const ESAURITI=[];
+/* ===== FOTO DELLE BOTTIGLIE =====
+   nome in carta -> file nella cartella img. Senza foto resta il disegno. */
+const FOTO={"DON PAPA BAROKO":"img/don-papa-baroko.png","ILLUSIONIST":"img/illusionist.png"};
+const fotoOr=(n,svg)=>FOTO[n]?`<img class="ft" src="${FOTO[n]}" alt="Bottiglia di ${n}" loading="lazy">`:svg;
+
+{
+const G={
+ wine:(c)=>`<path d="M22 8h20c0 16-4 24-10 26-6-2-10-10-10-26z" fill="none" stroke="#e3c27f" stroke-width="1.5"/><path d="M23 16h18c-1 10-4 15-9 17-5-2-8-7-9-17z" fill="${c}"/><path d="M32 34v30M22 66h20" stroke="#e3c27f" stroke-width="1.5"/>`,
+ high:(c)=>`<rect x="20" y="10" width="24" height="56" rx="2" fill="none" stroke="#e3c27f" stroke-width="1.5"/><rect x="22" y="22" width="20" height="42" fill="${c}"/><path d="M38 4l-6 30" stroke="#e3c27f" stroke-width="1.5"/>`,
+ rocks:(c)=>`<path d="M16 34h32l-3 32H19z" fill="none" stroke="#e3c27f" stroke-width="1.5"/><path d="M18 44h28l-2 20H20z" fill="${c}"/><rect x="25" y="40" width="12" height="12" fill="none" stroke="#efe6d6" stroke-opacity=".5"/>`,
+ coupe:(c)=>`<path d="M14 22h36c0 10-8 16-18 16S14 32 14 22z" fill="${c}" stroke="#e3c27f" stroke-width="1.5"/><path d="M32 38v26M22 66h20" stroke="#e3c27f" stroke-width="1.5"/>`,
+ coupeF:(c)=>`<path d="M14 22h36c0 10-8 16-18 16S14 32 14 22z" fill="${c}" stroke="#e3c27f" stroke-width="1.5"/><path d="M16 23h32" stroke="#d9c3a0" stroke-width="3"/><circle cx="28" cy="21" r="1.6" fill="#2a1a10"/><circle cx="35" cy="21" r="1.6" fill="#2a1a10"/><path d="M32 38v26M22 66h20" stroke="#e3c27f" stroke-width="1.5"/>`,
+ hurr:(c)=>`<path d="M22 8h20c-2 10 6 16 2 28-2 6-4 8-4 12h-16c0-4-2-6-4-12-4-12 4-18 2-28z" fill="none" stroke="#e3c27f" stroke-width="1.5"/><path d="M21 22h22c2 6 2 10 0 14-2 6-3 8-3 10H24c0-2-1-4-3-10-2-4-2-8 0-14z" fill="${c}"/><path d="M32 48v14M22 66h20" stroke="#e3c27f" stroke-width="1.5"/>`,
+ mug:(c)=>`<path d="M16 20h28v44H16z" fill="${c}" stroke="#e3c27f" stroke-width="1.5"/><path d="M44 28c10 0 10 20 0 20" fill="none" stroke="#e3c27f" stroke-width="2"/><path d="M18 30h24M18 52h24" stroke="#f0b37e" stroke-opacity=".6"/>`,
+ irish:(c)=>`<path d="M20 12h24l-3 36H23z" fill="none" stroke="#e3c27f" stroke-width="1.5"/><path d="M21.5 24h21l-2 22h-17z" fill="${c}"/><path d="M21 14h22l-.8 10H21.8z" fill="#efe3cc"/><path d="M42 20c8 0 8 16 0 16" fill="none" stroke="#e3c27f" stroke-width="1.5"/><path d="M32 48v14M23 64h18" stroke="#e3c27f" stroke-width="1.5"/>`
+};
+const ckG=[
+ ["Aperitivi","Per aprire la serata",[
+  ["SPRITZ","Prosecco, soda e il bitter che preferisci","wine","#f07a2a",[["Aperol Spritz","Aperol, prosecco, soda"],["Limoncello Spritz","Limoncello, prosecco, soda"],["Cynar Spritz","Cynar, prosecco, soda"],["Passion Spritz","Passoã, prosecco, soda"],["Hugo Spritz","Sciroppo di sambuco, prosecco, soda, menta, lime"]]],
+  ["AMERICANO","Campari, vermouth rosso, soda","rocks","#c2372a"],
+  ["NEGRONI","Gin, Campari, vermouth rosso","rocks","#b3242b"],
+  ["TRIBE","Il nostro signature: gin, maracuja, lime, cetriolo, Fever-Tree Light","rocks","#e8c15a"]]],
+ ["Long drink","Lunghi, freschi, da sorseggiare",[
+  ["MULE","Lime, ginger beer e il distillato che scegli tu","mug","#b8693a",[["Moscow Mule","Vodka, lime, ginger beer"],["London Mule","Gin, lime, ginger beer"],["Mexican Mule","Tequila, lime, ginger beer"],["Italian Mule","Amaro Averna, lime, ginger beer"],["Kentucky Mule","Bourbon, lime, ginger beer"]]],
+  ["ISLAND","Vodka, gin, rum e tequila: cambia il finale","high","#8a4a22",[["Long Island Ice Tea","Vodka, gin, rum, tequila, Cointreau, lime, top di cola"],["Miami Ice Tea","Vodka, gin, rum, tequila, blue curaçao, lime, top di Sprite"],["Japan Ice Tea","Vodka, gin, rum, tequila, Midori, lime, top di Sprite / lemon soda"]]],
+  ["MOJITO","Rum bianco, lime, menta, zucchero di canna, soda","high","#b9d8a2"],
+  ["PALOMA","Tequila, lime, soda al pompelmo rosa, crusta di sale","high","#f2a7a0"],
+  ["RUM COOLER","Rum scuro, arancia e lime pestati, zucchero grezzo, ginger ale","high","#d49a45"]]],
+ ["Tropicali","Frutta, colore e vacanza nel bicchiere",[
+  ["PIÑA COLADA","Rum bianco, crema di cocco, succo d'ananas","hurr","#f3e5bf"],
+  ["PASSION","Vodka, vodka alla pesca, Passoã, ananas, granatina","coupe","#f4a340"],
+  ["SEX ON THE BEACH","La nostra versione: vodka, liquore alla pesca, arancia, mirtillo rosso","hurr","#f06a4e"],
+  ["JUNGLE BIRD","Rum scuro, Campari, ananas, lime, zucchero","rocks","#d8542f"]]],
+ ["Dopo cena","Per chiudere in bellezza",[
+  ["ESPRESSO MARTINI","Vodka, Kahlúa, espresso","coupeF","#3a2416"],
+  ["IRISH COFFEE","Irish whiskey, caffè caldo, zucchero di canna, panna","irish","#3a2416"]]]];
+const vg=[
+ ["VIRGIN MOJITO","Lime, menta, zucchero di canna, soda","high","#cfe6b8"],
+ ["SIGNATURE ANALCOLICO","Ananas, pesca, granatina","coupe","#f28a6b"],
+ ["MANGO DREAM","Mango, lime, zenzero, mandarino","hurr","#f6b13d"]];
+const row=([n,d,g,c,v],p,i)=>`<article><svg viewBox="0 0 64 76" aria-hidden="true">${G[g](c)}</svg><div><h3>${n}</h3><p>${d}</p>${v?`<button class="vb" aria-expanded="false" aria-controls="v${i}">${v.length} varianti ▾</button>`:''}</div><span class="price">${p}</span>${v?`<div class="vl" id="v${i}">${v.map(([a,b])=>`<div><p><b>${a}</b><span>${b}</span></p><span class="price">${p}</span></div>`).join('')}</div>`:''}</article>`;
+{let k=0;document.getElementById('ck').innerHTML=ckG.map(([t,sub,l])=>`<div class="ckg"><h3 class="ckt">${t}<span>${sub}</span></h3><div class="ck">${l.map(x=>row(x,'10 €',k++)).join('')}</div></div>`).join('');}
+document.getElementById('ck').addEventListener('click',e=>{const b=e.target.closest('.vb');if(!b)return;const a=b.closest('article');const o=a.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=b.textContent.replace(/[▾▴]/,o?'▴':'▾')});
+document.getElementById('vg').innerHTML=vg.map(x=>row(x,'10 €')).join('');
+
+/* bottiglie: forma, colore vetro, colore etichetta */
+const B={
+ tall:(g,l)=>`<path d="M88 14h24v30c0 6 14 10 14 24v112c0 5-3 8-8 8H82c-5 0-8-3-8-8V68c0-14 14-18 14-24z" fill="${g}"/><rect x="76" y="100" width="48" height="50" rx="2" fill="${l}"/>`,
+ square:(g,l)=>`<path d="M90 12h20v28l24 12v128c0 5-3 8-8 8H74c-5 0-8-3-8-8V52l24-12z" fill="${g}"/><rect x="72" y="96" width="56" height="54" fill="${l}"/>`,
+ apo:(g,l)=>`<path d="M88 14h24v36c20 8 26 26 26 50v76c0 7-4 12-12 12H74c-8 0-12-5-12-12v-76c0-24 6-42 26-50z" fill="${g}"/><path d="M70 112h60v40H70z" fill="${l}"/>`,
+ round:(g,l)=>`<path d="M90 14h20v42c22 6 34 28 34 58 0 46-20 74-44 74s-44-28-44-74c0-30 12-52 34-58z" fill="${g}"/><ellipse cx="100" cy="128" rx="30" ry="22" fill="${l}"/>`,
+ flask:(g,l)=>`<path d="M90 12h20v30h12c8 0 12 6 12 14v124c0 5-3 8-8 8H74c-5 0-8-3-8-8V56c0-8 4-14 12-14h12z" fill="${g}"/><rect x="74" y="92" width="52" height="64" rx="4" fill="${l}"/>`,
+ slim:(g,l)=>`<path d="M92 12h16v50c0 6 10 8 10 18v100c0 5-3 8-8 8H90c-5 0-8-3-8-8V80c0-10 10-12 10-18z" fill="${g}"/><rect x="84" y="110" width="32" height="44" fill="${l}"/>`,
+ vase:(g,l)=>`<path d="M88 14h24v20c16 4 26 18 26 40 0 30-14 44-14 66v40c0 5-3 8-8 8H84c-5 0-8-3-8-8v-40c0-22-14-36-14-66 0-22 10-36 26-40z" fill="${g}"/><path d="M76 92h48v36H76z" fill="${l}"/>`
+};
+const bottle=(s,g,l,cap,ill)=>`<svg viewBox="0 0 200 200" aria-hidden="true"${ill?'':''}>
+<ellipse cx="100" cy="194" rx="46" ry="4" fill="#000" opacity=".5"/>
+<g>${ill?B[s](g,l).replace('<path','<path class="liq"'):B[s](g,l)}</g>
+<path d="M84 60c-4 8-4 100 0 116" stroke="#fff" stroke-opacity=".18" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="86" y="6" width="28" height="12" rx="2" fill="${cap}"/></svg>`;
+const gin=[["ADAMUS", "Floreale e fruttato, con uva Baga", "Portogallo", "Bairrada", "Organic dry gin", "Uva Baga, ibisco, ginepro, agrumi, cannella, zenzero, cardamomo, salvia", "44,4%", "Biologico, nasce da 86 botaniche provate e 18 scelte. È l'unico gin con l'uva Baga della Bairrada tra le botaniche: per questo è delicato e fruttato.", "vase", "#3d2f4f", "#d7c08a", "#d7c08a", 0, "Floreale e leggermente fruttato", "Ginepro, lavanda ed erbe, poi caprifoglio e pompelmo", "Medio, secco", "Fever-Tree Indian", "Fettina d'arancia", "c"], ["ALKKEMIST", "Mediterraneo, con uva moscato", "Spagna", "Alicante", "Distilled gin contemporaneo", "21 botaniche, tra cui uva moscato, finocchio marino, rosa, camomilla, timo, menta", "40%", "Distillato, dicono, alla luce della luna piena. Floreale e salino, con l'uva moscato che gli dà un tono morbido e fruttato.", "vase", "#ece7dc", "#2b2b2b", "#2b2b2b", 0, "Fresco e balsamico, erbe e fiori di campo", "Sapidità del finocchio marino con arancia succosa", "", "Fever-Tree Mediterranean", "Scorza d'arancia", "c"], ["AMUERTE GREEN", "Foglia di coca, banana e frutto della passione", "Belgio", "", "Gin aromatizzato", "Foglia di coca peruviana, ginepro, curuba (incrocio tra banana e frutto della passione)", "43%", "Ricetta classica arricchita con foglie di coca del Perù, che in distillazione perdono i principi attivi e lasciano solo l'aroma, simile al tè verde. La Green aggiunge la curuba, rara in un gin: un frutto sudamericano che sa di banana e frutto della passione.", "tall", "#2f7a4a", "#d7b560", "#d7b560", 0, "Tropicale: banana matura e frutto della passione", "Foglia di coca, amarognola come il tè verde, con note balsamiche", "Fresco, leggermente acidulo", "Fever-Tree Indian", "Polpa di frutto della passione (o fetta d'ananas)", "c"], ["BOMBAY SAPPHIRE", "Fresco, agrumato, finale speziato", "Regno Unito", "", "London dry", "10 botaniche, tra cui bacche di cubebe e grani del paradiso", "40%", "Le botaniche non bollono nell'alcol: i vapori le attraversano (infusione a vapore). Ne esce un gin luminoso, agrumato, con un finale leggermente speziato.", "square", "#2d6fc4", "#e7d9b0", "#c7c7c7", 0, "Agrumi freschi e ginepro vivace", "Luminoso e agrumato", "Elegante, leggermente speziato", "Fever-Tree Indian", "Spicchio di lime spremuto", "p"], ["BULLDOG", "Morbido, note orientali", "Regno Unito", "Inghilterra", "London dry", "12 botaniche, tra cui occhio di drago, papavero bianco, foglie di loto, lavanda, mandorla", "40%", "Un London dry classico con un tocco orientale: occhio di drago (parente del litchi), papavero bianco e foglie di loto. Ginepro deciso, bocca morbida e leggermente nocciolata.", "square", "#2a2a2a", "#b9b9b9", "#b9b9b9", 0, "Ginepro resinoso, da London dry classico", "Morbido, nocciolato, note floreali delicate", "", "Fever-Tree Indian", "Fettina di lime", "p"], ["CUBICAL MANGO", "Mango, bergamotto e arancia dolce", "Spagna", "Jerez", "Distilled gin aromatizzato", "Ginepro, bergamotto, arancia dolce, mango", "37,5%", "Base di grano inglese distillata tre volte, poi lavorata nelle cantine Williams & Humbert di Jerez. Dolce, tropicale, colore ambrato.", "square", "#f0a830", "#1e1e1e", "#1e1e1e", 0, "Molto aromatico e leggero", "Dolce e fruttato di mango e agrumi, ginepro discreto", "", "Fever-Tree Light", "Fettina d'arancia", "p"], ["DEL PROFESSORE CROCODILE", "Old Tom speziato e deciso", "Italia", "Piemonte", "Old Tom", "Fiori di sambuco, pimento, vaniglia, coriandolo, agrumi", "45%", "Nato dal Jerry Thomas di Roma e prodotto dall'Antica Distilleria Quaglia. Infusione a freddo di spezie, erbe e scorze fresche: secco, speziato, di carattere.", "flask", "#c99a5a", "#2f5d3a", "#7a1f22", 0, "", "Erbaceo, agrumato e speziato; il ginepro resta sullo sfondo", "", "Schweppes Classica", "Scorza d'arancia", "c"], ["DEL PROFESSORE MONSIEUR", "Classico, ginepro e agrumi", "Italia", "Piemonte", "Bathtub gin", "Lavanda, angelica, arancia, camomilla, rosa", "43,7%", "Il più classico dei gin Del Professore, ispirato ai gin del Proibizionismo e fatto a macerazione a freddo. Ginepro e agrumi davanti, fiori sullo sfondo.", "flask", "#d9c7a0", "#1e1e1e", "#7a1f22", 0, "Ginepro intenso, agrumi freschi, leggere note floreali e speziate", "Classico, ginepro e agrumi", "", "Schweppes Classica", "Scorza di limone", "c"], ["DEL PROFESSORE À LA MADAME", "Speziato, cannella e vaniglia", "Italia", "Piemonte", "Bathtub gin", "Limone, arancia, tanaceto, zedoaria, cassia, cannella, vaniglia", "42,9%", "La versione più dolce e speziata della linea Del Professore, infusa a freddo. Cannella in primo piano: ottimo anche liscio con un cubetto di ghiaccio.", "flask", "#c79a6a", "#1e1e1e", "#7a1f22", 0, "", "Cannella in primo piano, poi spezie e agrumi", "", "Fever-Tree Indian", "Scorza d'arancia", "c"], ["EDINBURGH RASPBERRY", "Lampone scozzese, fresco e succoso", "Regno Unito", "Scozia", "Gin aromatizzato", "Lamponi freschi e secchi del Perthshire, foglie di lampone, 5 botaniche classiche", "40%", "Lamponi freschi, secchi e le loro foglie distillati insieme: frutto pieno, quasi di confettura, ma non stucchevole. Da provare con basilico e lamponi.", "square", "#c93a5a", "#efe6d6", "#e3c27f", 0, "Lampone pieno, quasi confettura", "Lamponi maturi, caprifoglio dolce, ginepro terroso", "Lampone non troppo dolce, un tocco di scorza di limone", "Fever-Tree Indian", "Twist di limone", "c"], ["ELEPHANT", "Erbaceo e speziato, anima africana", "Germania", "", "London dry", "14 botaniche, 5 africane: baobab, buchu, artiglio del diavolo, coda di leone, assenzio africano", "45%", "Distillato in Germania con botaniche africane. Il 15% dei profitti va a due fondazioni che proteggono gli elefanti africani.", "tall", "#d9d2c0", "#7a5a34", "#7a5a34", 0, "Ginepro sottile, pino di montagna, note erbacee", "Complesso ma morbidissimo: floreale, fruttato, speziato", "", "Fever-Tree Indian", "Scorza d'arancia", "c"], ["ETSU ORIGINAL", "Yuzu, tè verde e pepe", "Giappone", "Hokkaido", "Gin giapponese", "Yuzu, tè verde, pepe sansho, arancia amara, ginepro, liquirizia, angelica", "43%", "Distillato a Hokkaido e allungato con l'acqua dei monti Taisetsu. Naso floreale di yuzu, bocca fresca tra tè verde e pepe.", "apo", "#e9e1cf", "#c33a3a", "#c33a3a", 0, "Floreale, yuzu e agrumi", "Fresco: pepe, frutti di bosco e tè verde", "Speziato, di pepe sansho", "Fever-Tree Indian", "Scorza d'arancia", "c"], ["GENESI", "Sardo, ginepro e mirto selvatici", "Italia", "Sardegna", "Distilled gin", "14 botaniche, tra cui ginepro e mirto selvatici, fiore di loto, cardamomo nero", "", "Distillato in un piccolo alambicco di rame. Ginepro e mirto crescono spontanei lungo le coste sarde e sono raccolti a mano.", "tall", "#3a5a7a", "#efe6d6", "#e3c27f", 0, "", "", "", "Fever-Tree Mediterranean", "Scorza di limone", "c"], ["GIN MARE", "Oliva, basilico, timo, rosmarino", "Spagna", "Catalogna", "Gin mediterraneo", "Oliva arbequina, basilico, timo, rosmarino, agrumi, coriandolo, cardamomo", "42,7%", "Fatto a Vilanova, vicino a Barcellona. Ogni botanica è distillata a parte e poi unita: sapido ed erbaceo, il gin dell'aperitivo mediterraneo.", "tall", "#b7d1c9", "#2f5d50", "#e3c27f", 0, "Speziato ed erbaceo: pino, rosmarino, basilico, oliva nera", "Pino, basilico e coriandolo fresco, poi secco di timo e rosmarino", "Secco: basilico, oliva verde, cardamomo, pepe nero", "Fever-Tree Mediterranean", "Twist d'arancia e rametto di rosmarino", "p"], ["HENDRICK'S", "Cetriolo e petali di rosa", "Regno Unito", "Scozia", "Gin", "11 botaniche, poi infusioni di rosa e cetriolo", "41,4%", "Due alambicchi diversi, 11 botaniche, poi l'aggiunta di essenze di rosa e cetriolo. Fresco e floreale: si serve con fette di cetriolo.", "apo", "#2b2219", "#efe6d6", "#1a1a1a", 0, "Floreale, violetta e rosa, un accenno di spezie", "Pulito ed erbaceo; guida il ginepro, cetriolo e rosa restano sottili", "", "Fever-Tree Indian", "Tre fettine sottili di cetriolo", "p"], ["ILLUSIONIST", "Cambia colore con la tonica", "Germania", "Baviera", "Dry gin biologico", "16 botaniche bio, tra cui fiore di pisello farfalla, lavanda, camomilla, mirtillo rosso", "45%", "Il fiore di pisello farfalla lo colora di blu: quando incontra la tonica diventa rosa davanti a te. Sotto il trucco c'è un gin serio, fruttato e floreale.", "square", "#3b4fb8", "#e3c27f", "#e3c27f", 1, "Ginepro fruttato, scorza di agrumi, liquirizia e noce moscata", "Morbido, ginepro intenso, secco e speziato, con agrumi", "Noce moscata", "Fever-Tree Indian", "Scorza di limone", "c"], ["J.ROSE", "Pugliese, bergamotto e fichi d'India", "Italia", "Puglia", "London dry", "9 botaniche: ginepro, bergamotto, mandarino, angelica, cardamomo, coriandolo, maca, fiori di fico d'India, corteccia di quercia", "43%", "Gin artigianale pugliese con le etichette disegnate da Milo Manara. Agrumato e caldo, con un fondo tostato di quercia.", "tall", "#e7e2d6", "#b9382c", "#b9382c", 0, "Ginepro e bergamotto", "Caldo e pungente; fruttato di fico d'India, legno tostato di quercia", "Note di nocciola e noce", "Fever-Tree Mediterranean", "Scorza di limone", "c"], ["KI NO BI", "Kyoto: yuzu, tè gyokuro, cipresso", "Giappone", "Kyoto", "Dry gin", "11 botaniche: yuzu, hinoki, tè gyokuro di Uji, sansho, zenzero, bambù", "45,7%", "Il primo gin di Kyoto. Base di riso e acqua di Fushimi, la zona del sakè. Elegante e secco, con lo yuzu davanti e un finale di zenzero.", "slim", "#f1ece2", "#2b2b2b", "#2b2b2b", 0, "Yuzu e tè gyokuro", "Pieno di yuzu e zenzero speziato", "Agrumato e di pino, calore di zenzero che resta", "Fever-Tree Light", "Scorza di limone", "c"], ["LE TRIBUTE", "Agrumato e vibrante", "Spagna", "Catalogna", "Gin", "Lime, kumquat, pompelmo, mandarino, arance, lemongrass, cardamomo", "43%", "Dalla stessa distilleria di Gin Mare. Ogni botanica è distillata separatamente: un'esplosione di agrumi con il lemongrass in evidenza.", "tall", "#cfdcd2", "#e3c27f", "#1e1e1e", 0, "Dolcezza fruttata, poi scorze di agrumi", "Speziato e leggero", "Pepe e ginepro", "Le Tribute Tonic", "Scorza di lime", "c"], ["MALFY ROSA", "Pompelmo rosa e rabarbaro", "Italia", "Piemonte", "Gin aromatizzato", "Pompelmo rosa di Sicilia, rabarbaro, ginepro, limone, coriandolo, angelica", "41%", "Fatto a Moncalieri da Torino Distillati. Scorze di pompelmo rosa siciliano e rabarbaro: rosa pallido, agrumato e succoso.", "round", "#e48ea2", "#efe6d6", "#e3c27f", 0, "Pompelmo fresco, rabarbaro, agrumi, anice", "Pompelmo ricco e fresco", "Lungo, di ginepro", "Fever-Tree Mediterranean", "Spicchio di pompelmo rosa", "p"], ["MARCATI ARANCIA ROSSA", "Arancia rossa di Sicilia IGP", "Italia", "Veneto", "Gin aromatizzato", "Ginepro e bucce di arancia rossa di Sicilia IGP; le altre botaniche non sono dichiarate dal produttore", "42%", "Da Marcati, storica casa della grappa veneta dal 1919. Le bucce di arancia rossa di Sicilia IGP restano in infusione almeno una settimana: rosso vivo, intenso e mediterraneo.", "tall", "#c8452c", "#efe6d6", "#e3c27f", 0, "Delicato di arancia rossa, frutta matura e frutta fresca", "Arancia da leggermente amara ad agrodolce, sfumature erbacee e speziate, ginepro ben presente", "", "Fever-Tree Light", "Fettina d'arancia", "c"], ["MONKEY 47", "47 botaniche della Foresta Nera", "Germania", "Foresta Nera", "Dry gin", "47 botaniche, tra cui mirtilli rossi, abete, sambuco, prugnolo", "47%", "47 botaniche e 47 gradi. Un terzo arriva dalla Foresta Nera, con i mirtilli rossi come ingrediente segreto. Complesso, ricco, speziato.", "apo", "#4a3524", "#efe6d6", "#1a1a1a", 0, "Pino e spezie", "Pepe, salvia, cardamomo, l'amarognolo fruttato dei mirtilli rossi", "Ricco, speziato, freschezza di agrumi", "Fever-Tree Mediterranean", "Scorza di limone", "c"], ["NIKKA COFFEY GIN", "Agrumi giapponesi e pepe sansho", "Giappone", "Miyagi", "Gin giapponese", "Yuzu, kabosu, amanatsu, shikuwasa, mela, pepe sansho", "47%", "Distillato negli alambicchi Coffey del whisky Nikka. Quattro agrumi giapponesi, un tocco di mela e il pepe sansho in chiusura. Corpo setoso.", "slim", "#9fb3c4", "#efe6d6", "#8a8f96", 0, "Tanti agrumi: yuzu, scorza di limone, succo d'arancia", "Intensamente agrumato, leggero e fresco, con la giusta spezia", "Pepe sansho", "Fever-Tree Indian", "Scorza di lime", "c"], ["NO. 3", "London dry puro, sei botaniche", "Regno Unito", "", "London dry", "Ginepro, arancia dolce, pompelmo, angelica, coriandolo, cardamomo", "46%", "Della Berry Bros. & Rudd di Londra, al numero 3 di St James's Street. Solo sei botaniche, ginepro al centro: pensato per il Martini perfetto.", "square", "#2f6f73", "#efe6d6", "#c7c7c7", 0, "Brillante, ginepro e spezie, un guizzo di agrumi", "Fresco e speziato", "Fondo terroso", "Fever-Tree Indian", "Fettina di pompelmo rosa e rametto di rosmarino", "p"], ["PORCELAIN MANDARIN", "Mandarino e botaniche cinesi", "Cina", "Liaoning", "Dry gin", "Scorza di mandarino più 18 botaniche cinesi", "43%", "Gin cinese in bottiglia di porcellana. Le 18 botaniche del loro Shanghai Dry con in più scorza di mandarino: dolce, agrumato, speziato.", "vase", "#f1ece2", "#d98b3a", "#c9a36a", 0, "Agrumi dolci, ginepro, cardamomo, cenni di menta", "Mandarino dolce e spezie", "Lungo, di mandarino e spezie", "Fever-Tree Mediterranean", "Fettina d'arancia", "c"], ["PORTOFINO", "Ligure: limone, lavanda, rosmarino", "Italia", "Liguria", "Dry gin", "21 botaniche, tra cui ginepro, limone, lavanda, rosmarino, maggiorana, salvia", "43%", "Molte botaniche crescono sulle colline di Portofino. Limone e ginepro in apertura, poi le erbe della cucina ligure.", "round", "#2f6fb0", "#efe6d6", "#e3c27f", 0, "Limone fresco e ginepro", "Rosmarino e lavanda, poi maggiorana e salvia", "", "Fever-Tree Mediterranean", "Scorza di limone e rametto di rosmarino", "p"], ["SHORI", "Mango e frutto della passione", "Italia", "", "Gin", "Frutto della passione, mango, arancia, limone, ginepro, coriandolo, angelica, cardamomo", "40%", "Le regine sono il frutto della passione e il mango; arancia e limone bilanciano la dolcezza. Succoso e tropicale.", "round", "#f0b04a", "#1e1e1e", "#1e1e1e", 0, "Limone, frutti di bosco, frutta tropicale", "Dolce all'inizio, mango e frutti di bosco intensi ma non stucchevoli", "Secco, con una nota amaricante", "Fever-Tree Light", "Fettina d'arancia", "c"], ["TANQUERAY NO. TEN", "Agrumi freschi e camomilla", "Regno Unito", "", "Gin", "Pompelmo, lime, arancia interi e freschi, camomilla, ginepro, coriandolo", "47,3%", "Prende il nome dall'alambicco n. 10, «Tiny Ten». Usa agrumi freschi interi invece delle scorze secche: secco, luminoso, da Martini.", "tall", "#2f6e4e", "#e9e2cf", "#b9b9b9", 0, "Agrumi e ginepro", "Agrumi, camomilla e ginepro; morbido e rinfrescante", "", "Fever-Tree Indian", "Spicchio di pompelmo rosa", "p"], ["TAURUS", "Il gin nero: pepe e zenzero", "Italia", "Piemonte", "Gin", "7 botaniche: ginepro, cardamomo, angelica, coriandolo, zenzero, pepe tondo, pepe lungo", "42%", "Gin nero torinese, ispirato alla leggenda del toro. Pungente di pepe e zenzero; botaniche in gran parte raccolte nelle valli occitane.", "tall", "#151515", "#c9a36a", "#c9a36a", 0, "Ginepro, agrumi, spezie delicate", "Pungente, pepe nero e zenzero", "", "Schweppes Classica", "Scorza d'arancia", "c"], ["VESUVIUS MAGMA", "Botaniche del Vesuvio", "Italia", "Campania", "London dry", "Ginepro salernitano, alloro, finocchietto, ginestra, rosmarino del Vesuvio", "41%", "Gin campano al 100%: le botaniche si raccolgono sulle pendici del vulcano. Floreale di ginestra, balsamico di alloro e rosmarino.", "tall", "#2a2a2a", "#d9542f", "#d9542f", 0, "Ginepro, poi forte floreale di ginestra", "Radici e note balsamiche di alloro, rosmarino e finocchietto", "", "Fever-Tree Indian", "Rametto di rosmarino", "c"]];
+document.getElementById('shelf').innerHTML=gin.map(([n,d,co,zo,st,bo,ab,sc,sp,g,l,c,ill],i)=>
+ `<button class="bt${ill?' ill':''}" data-i="${i}" data-co="${co}" aria-label="${n}: apri la scheda">${fotoOr(n,bottle(sp,g,l,c,ill))}<p class="or">${co}</p><h3>${n}</h3><p class="d">${d}</p><span class="price">10 €</span><span class="more">Scheda completa ›</span></button>`).join('');
+{const cnt={};gin.forEach(x=>cnt[x[2]]=(cnt[x[2]]||0)+1);
+ const main=Object.keys(cnt).filter(k=>cnt[k]>=2).sort((a,b)=>cnt[b]-cnt[a]);
+ const fl=document.getElementById('fl');
+ fl.innerHTML=[['Tutti',gin.length],...main.map(k=>[k,cnt[k]]),...(main.length<Object.keys(cnt).length?[['Altri',gin.filter(x=>!main.includes(x[2])).length]]:[])].map(([k,n],i)=>`<button${i?'':' class="on"'} data-k="${k}" aria-pressed="${!i}">${k}<span>${n}</span></button>`).join('');
+ fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+  fl.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+  document.querySelectorAll('#shelf .bt').forEach(t=>{const co=t.dataset.co;t.hidden=!(k==='Tutti'||co===k||(k==='Altri'&&!main.includes(co)))})});}
+const S=document.getElementById('sh'),SI=document.getElementById('shi');let last=null;
+const openS=(art,head,rest,after)=>{last=document.activeElement;
+ SI.className='in';SI.scrollTop=0;
+ SI.innerHTML=`<button class="hd" id="hd" aria-label="Chiudi la scheda"></button><button class="x" id="shx" aria-label="Chiudi">×</button><div id="shb">${art}</div><div class="sh-h">${head}</div><div class="sh-r">${rest}</div><div class="fd" aria-hidden="true"></div>`;
+ requestAnimationFrame(chkEnd);
+ S.classList.add('on');{const h=SI.querySelector('.sh-h h3'),off=h&&ESAURITI.includes(h.textContent);S.classList.toggle('offs',!!off);if(off)h.insertAdjacentHTML('afterend','<span class="na">Al momento non disponibile</span>')}document.getElementById('shx').focus();after&&after();
+ const hd=document.getElementById('hd');let y0=null;
+ hd.onclick=closeS;
+ hd.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+ hd.addEventListener('touchend',e=>{if(y0==null)return;if(e.changedTouches[0].clientY-y0>40)closeS();y0=null});};
+const chkEnd=()=>SI.classList.toggle('end',SI.scrollTop+SI.clientHeight>=SI.scrollHeight-12);
+SI.addEventListener('scroll',chkEnd,{passive:true});
+const closeS=()=>{S.classList.remove('on');last&&last.focus()};
+const openG=i=>{const [n,d,co,zo,st,bo,ab,sc,sp,g,l,c,ill,na,pa,fi,to,ga,src]=gin[i];
+ const deg=[['Naso',na],['Palato',pa],['Finale',fi]].filter(x=>x[1]);
+ openS(ill&&FOTO[n]?`<div class="ilw"><img class="ft" src="${FOTO[n]}" alt="Bottiglia di ${n}"><img class="gl" src="img/illusionist-glass.png" alt="Bicchiere di gin tonic"></div>`:fotoOr(n,bottle(sp,g,l,c,ill)),`<p class="co">${co}${zo?' · '+zo:''}</p><h3>${n}</h3><p class="d">${d}.</p>${ill?'<button class="tb" id="tb">Aggiungi la tonica</button>':''}`,`<p class="sc">${sc}</p>${deg.length?`<h4>Degustazione</h4><dl>${deg.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`:''}<div class="gt"><h4>Il nostro gin tonic</h4><dl><dt>Tonica consigliata</dt><dd>${to}</dd><dt>Guarnizione</dt><dd>${ga}</dd></dl><p class="ph">${src==='p'?'Il serve consigliato dal produttore':'Consiglio della casa'}</p></div><h4>Scheda tecnica</h4><dl><dt>Stile</dt><dd>${st}</dd><dt>Botaniche</dt><dd>${bo}</dd>${ab?`<dt>Gradazione</dt><dd>${ab}</dd>`:''}<dt>Dose</dt><dd>5 cl</dd><dt>Prezzo</dt><dd class="price">10 €</dd><dt>Tonica</dt><dd>a parte, 3 €</dd></dl>`,
+ ()=>{const tb=document.getElementById('tb');if(tb){document.getElementById('shb').classList.add('illw');tb.onclick=()=>{const b=document.getElementById('shb');const m=b.classList.toggle('mix');tb.textContent=m?'Togli la tonica':'Aggiungi la tonica'}}});};
+document.getElementById('shelf').addEventListener('click',e=>{const b=e.target.closest('.bt');if(b)openG(+b.dataset.i)});
+S.addEventListener('click',e=>{if(e.target===S||e.target.id==='shx')closeS()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&S.classList.contains('on'))closeS()});
+
+const tn=[["SCHWEPPES CLASSICA","Secca e tradizionale",4],["FEVER-TREE INDIAN","Pulita ed equilibrata",3],["FEVER-TREE MEDITERRANEAN","Erbacea e delicata",3],["FEVER-TREE LIGHT","Leggera e poco dolce",4],["LE TRIBUTE TONIC","Agrumata e vivace",2]];
+document.getElementById('tn').innerHTML=tn.map(([n,d,k])=>`<article><h3>${n}</h3><p>${d}</p><span class="price">3 €</span></article>`).join('');
+
+const rb=(g,l)=>`<svg viewBox="0 0 76 150" aria-hidden="true"><ellipse cx="38" cy="146" rx="26" ry="3" fill="#000" opacity=".5"/><path d="M30 4h16v30c12 4 18 10 18 24v80c0 4-3 6-6 6H18c-3 0-6-2-6-6V58c0-14 6-20 18-24z" fill="${g}"/><rect x="16" y="76" width="44" height="40" rx="2" fill="${l}"/><path d="M20 50c-3 8-3 70 0 86" stroke="#fff" stroke-opacity=".15" stroke-width="3" fill="none"/><rect x="29" y="0" width="18" height="10" rx="2" fill="#e3c27f"/></svg>`;
+const rum=[["Caraibi", "BARON SAMEDI SPICED", "Morbido e aromatico, con vaniglia, cacao, cannella e spezie tropicali.", "#2a1d14", "#c7462f", 0, "", "Rum speziato", "Blend di rum caraibici con una parte di rum giamaicano da alambicco", "40%", "Prende il nome dallo spirito dei morti del vudù haitiano. Speziato con vaniglia, cacao, cannella, chiodi di garofano e vetiver di Haiti, che dà note di legno.", "Nocciola e noce moscata", "Caramello al burro, caffè e vaniglia", "Morbido"], ["Repubblica Dominicana", "RON BARCELÓ IMPERIAL", "Equilibrato e rotondo, con note di caramello, vaniglia, frutta secca e legno.", "#7a3d16", "#e9dcbf", 0, "", "Rum invecchiato", "Da 4 a 10 anni, finitura in rovere francese", "38%", "Distillato al 100% da succo di canna dominicana. È il rum di punta della casa: rotondo, morbido, da bere liscio.", "Burroso e cremoso, frutta secca dolce, frutta caramellata, rovere", "Zucchero di canna scuro, mela caramellata, frutta cotta, rovere e spezie", "Lungo, legno di cedro e foglia di tabacco"], ["Trinidad e Tobago", "THE KRAKEN BLACK SPICED", "Scuro e intenso, con note di cannella, chiodi di garofano, zenzero e caffè.", "#1b1410", "#d9c9a8", 0, "", "Rum speziato", "Rum da melassa invecchiato 1-2 anni, poi speziato", "40%", "Rum di Trinidad (distillato da Angostura) speziato con cannella, zenzero e chiodi di garofano. Nero come l'inchiostro del mostro marino che gli dà il nome.", "Nocciola, vaniglia, caffè, ciliegia", "Dolce, tipo cola: vaniglia, espresso, caramello, cannella, chiodi di garofano, pan di zenzero", "Lungo, pepato e speziato"], ["Filippine", "DON PAPA BAROKO", "Morbido e intenso, con spiccate note di vaniglia, miele e frutta candita.", "#5a2c13", "#d7c08a", 0, "Isola di Negros", "Rum invecchiato", "Botti di rovere americano ex bourbon", "40%", "La canna cresce sulle pendici del vulcano Kanlaon, nell'isola di Negros. Il nome è un omaggio a «Papa Isio», eroe della rivoluzione filippina.", "Frutta candita, albicocca matura, vaniglia e miele", "Rotondo: albicocca, scorza d'arancia amara, cacao", "Deciso, con un tocco di rovere tostato"], ["Filippine", "DON PAPA ALON", "Dolce e tropicale, con cocco tostato e frutta esotica.", "#6a3a1c", "#e7d3a8", 0, "Isola di Negros", "Bevanda spiritosa a base di rum, al cocco", "Non dichiarato dal produttore", "40%", "«Alon» in tagalog vuol dire onda: è il Don Papa del mare e dei tramonti filippini. Più vicino a un liquore al cocco che a un rum classico.", "Cocco tostato e frutta tropicale", "Dolce, cocco, vaniglia e spezie leggere", "Caldo, con un'idea di peperoncino"], ["Filippine", "DON PAPA MASSKARA", "Agrumato e mielato, con un pizzico di peperoncino.", "#8a4a12", "#f0c74a", 0, "Isola di Negros", "Bevanda spiritosa a base di rum, infusa", "Infuso con calamansi, peperoncino locale e miele", "40%", "Omaggio al MassKara, la «festa dei sorrisi» che si tiene ogni anno a Negros. Il rum è infuso con calamansi, l'agrume filippino, peperoncino e miele.", "Miele ricco, con un tocco di agrumi freschi", "Arancia, miele, vaniglia", "Agrumato, cioccolato fondente e cannella"], ["Barbados", "BUMBU THE ORIGINAL", "Morbido e speziato, con vaniglia, caramello e banana.", "#3b2214", "#c9a56a", 0, "", "Rum speziato", "Fino a 15 anni in botti ex bourbon, poi spezie caraibiche", "40%", "Nasce alla West Indies Rum Distillery di Barbados, fondata nel 1893. La ricetta si ispira ai marinai del Cinque e Seicento, che aggiungevano spezie native al rum.", "Vaniglia del Madagascar, caramello morbido, rovere tostato", "Cannella, frutta secca tostata, banana, pimento", "Leggermente dolce e morbido"], ["Guatemala", "ZACAPA 23 SOLERA", "Il classico di Zacapa: caramello, cacao e frutta secca.", "#4a2210", "#c9a24a", 0, "Quetzaltenango", "Rum solera", "Blend di rum da 6 a 23 anni in botti ex whiskey americano, sherry e Pedro Ximénez", "40%", "Nato nel 1976 per i cent'anni della città di Zacapa. Invecchia a 2.300 metri, «sopra le nuvole», con il sistema solera.", "Caramello, vaniglia, cacao, butterscotch", "Miele, spezie, frutta secca", "Lungo e vellutato, cannella e zenzero"], ["Filippine", "DON PAPA SINGLE ISLAND", "Il Don Papa classico: agrumi, vaniglia cremosa e toffee.", "#6b3517", "#e2cf9e", 0, "Isola di Negros", "Rum invecchiato", "7 anni in botti ex bourbon ed ex Rioja", "40%", "Tutto prodotto a Negros, l'isola dello zucchero, ai piedi del vulcano Kanlaon. Ricetta nuova, con meno zucchero, per far sentire di più il rum.", "Mandarino, banana, vaniglia", "Rotondo: torta alla frutta, arancia", "Lungo, albicocca e cannella"], ["Messico", "DEADHEAD", "Speziato e caldo, con cacao, caffè e caramello.", "#5a3418", "#2a2a2a", 0, "Chiapas", "Rum invecchiato", "6 anni in rovere", "40%", "Famoso per la bottiglia a forma di testa rimpicciolita, la tsantsa delle tribù amazzoniche. Dentro, un blend di rum da succo di canna e da melassa.", "Cannella, scorza d'arancia bruciata, croccante di mandorle", "Cacao, caffè, caramello, legno", "Lungo e speziato"], ["Repubblica Dominicana", "OPTHIMUS 18 AÑOS", "Elegante e complesso, con sentori di cacao, toffee e rovere tostato.", "#6b3514", "#efe6d6", 0, "", "Rum solera", "Sistema solera fino a 18 anni (l'età della parte più vecchia), botti ex bourbon", "38%", "Di Oliver & Oliver, maestri di origine cubana. Il «18» indica il rum più vecchio della solera: morbido e facile, ottimo anche per chi inizia con i rum invecchiati.", "Vaniglia, frutta secca, toffee, rovere", "Morbido e rotondo: miele, caramello, cioccolato fondente, tostato, un tocco di tabacco", "Lungo, dolcezza fine, legno elegante"], ["Panama", "THE DEMON'S SHARE 12 ANNI", "Speziato e profondo, con prugne secche, cacao e vaniglia.", "#3d1a12", "#b3242b", 0, "", "Rum invecchiato", "12 anni in botti ex bourbon", "41%", "Il nome gioca con la «parte degli angeli», il rum che evapora in botte: questa è la parte dei demoni, quella che resta. Distillato a Panama da melassa.", "Chiodi di garofano, anice stellato, prugne secche, cacao", "Dolce, vaniglia e cannella", "Lungo e dolce"], ["Filippine", "DON PAPA GAYUMA", "Il primo Don Papa torbato: fumo leggero, cacao e arancia.", "#2e1a10", "#7a1f3d", 0, "Isola di Negros", "Rum invecchiato, torbato", "Botti ex bourbon, ex vino rosso Rioja ed ex whisky di Islay", "40%", "Omaggio ai riti degli sciamani del Kanlaon. Le botti di whisky di Islay gli danno un fumo leggero, unico tra i Don Papa.", "Torba leggera e fumo, con frutta secca", "Vaniglia, scorza d'arancia, cacao fondente, chiodi di garofano, menta", "Lungo, affumicato e speziato"], ["Guatemala", "ZACAPA EDICIÓN NEGRA", "Strutturato e affumicato, invecchiato in botti carbonizzate, con note di legno e spezie.", "#1e1612", "#3a3a3a", 0, "", "Rum invecchiato", "Blend da 6 a 24 anni, botti di rovere americano a doppia tostatura e Pedro Ximénez", "43%", "Ispirato al «fuoco scuro» dei vulcani del Guatemala. La doppia tostatura delle botti gli dà un carattere affumicato.", "Frutta caramellata, prugne, uvetta, morbide note affumicate", "Legno, spezie e fumo, con cioccolato e frutta secca", "Caramello e fumo di botte"], ["Filippine", "DON PAPA SHERRY CASK", "Edizione pregiata affinata in botti ex sherry, con note di frutta rossa, cacao, noci e spezie.", "#4a1a1a", "#b9955a", 0, "Isola di Negros", "Rum invecchiato, edizione limitata", "4 anni in ex bourbon, poi 18 mesi in quattro botti di sherry: Fino, Pedro Ximénez, Cream e Palo Cortado", "45%", "Il Don Papa che passa per le botti di sherry: più secco del classico, con lo sherry che si sente forte.", "Sherry e frutta secca", "Ciliegia, frutta secca, noci", "Pieno, con l'impronta dello sherry"], ["Guatemala", "ZACAPA XO", "Il vertice della selezione: lungo e setoso, con note di cioccolato fondente, ciliegia e spezie dolci.", "#5e2a10", "#1e1e1e", 1, "", "Rum solera", "Solera da 6 a 25 anni in botti ex bourbon, sherry e Pedro Ximénez, finitura in rovere francese ex cognac", "40%", "Il vertice di Zacapa, invecchiato a 2.300 metri sugli altopiani del Guatemala. Il produttore lo consiglia liscio o con ghiaccio, con cioccolato fondente.", "Caldo: frutta matura, legno, cacao amaro", "Pieno, morbido e rotondo: cioccolato, mandorla, vaniglia", "Lungo, legno fine"]];
+const SINC=["ZACAPA XO","ZACAPA EDICIÓN NEGRA","DON PAPA SHERRY CASK","DON PAPA GAYUMA","THE DEMON'S SHARE 12 ANNI"];
+document.getElementById('rm').innerHTML=rum.map(([c,n,d,g,l,top],i)=>`<article${top?' class="top"':''} tabindex="0" role="button" data-i="${i}" aria-label="${n}: apri la scheda">${fotoOr(n,rb(g,l))}<div><p class="co">${c}</p><h3>${n}</h3><p class="d">${d}</p><span class="price">10 €</span><span class="more">Scheda completa ›</span>${SINC.includes(n)?'<span class="si">Servizio incluso</span>':''}</div></article>`).join('');
+const AB={"RON BARCELÓ IMPERIAL":"Cioccolato fondente 60% con nocciole","DON PAPA BAROKO":"Cioccolato al latte con albicocca o arancia candita","DON PAPA SHERRY CASK":"Fondente 70% con ciliegie o frutti rossi","THE KRAKEN BLACK SPICED":"Fondente 60% al caffè o allo zenzero","BARON SAMEDI SPICED":"Cioccolato al latte al caramello salato","ZACAPA EDICIÓN NEGRA":"Fondente 70% con noci","OPTHIMUS 18 AÑOS":"Fondente 70% con mandorle tostate","ZACAPA XO":"Cioccolato fondente, come consiglia il produttore; noi lo serviamo con un 80%","DON PAPA ALON":"Cioccolato al latte al cocco","DON PAPA MASSKARA":"Fondente 70% all'arancia","BUMBU THE ORIGINAL":"Cioccolato al latte con nocciole","ZACAPA 23 SOLERA":"Fondente 70% con uvetta o frutta secca","DON PAPA SINGLE ISLAND":"Fondente 60% all'arancia","DEADHEAD":"Fondente 70% al caffè","THE DEMON'S SHARE 12 ANNI":"Fondente 70% con prugne o spezie","DON PAPA GAYUMA":"Fondente 80%, con un pizzico di sale"};
+const openR=i=>{const [c,n,d,g,l,top,zo,st,inv,ab,sc,na,pa,fi]=rum[i];const deg=[['Naso',na],['Palato',pa],['Finale',fi]].filter(x=>x[1]);
+ openS(fotoOr(n,rb(g,l).replace('viewBox','style="width:96px;height:190px" viewBox')),`<p class="co">${c}${zo?' · '+zo:''}</p><h3>${n}</h3><p class="d">${d}</p>`,`<p class="sc">${sc}</p>${deg.length?`<h4>Degustazione</h4><dl>${deg.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`:''}<div class="gt"><h4>Il servizio</h4><dl><dt>Come</dt><dd>Liscio o con ghiaccio, in tumbler basso</dd><dt>Abbinamento</dt><dd>${AB[n]||'da definire'}${AB[n]&&n!=='ZACAPA XO'?' <span class="cs">· consiglio della casa</span>':''}</dd><dt>Servizio</dt><dd>${SINC.includes(n)?'Incluso nel prezzo':'Su richiesta, + 1,50 €'}</dd></dl></div><h4>Scheda tecnica</h4><dl><dt>Stile</dt><dd>${st}</dd><dt>Invecchiamento</dt><dd>${inv}</dd><dt>Gradazione</dt><dd>${ab}</dd><dt>Dose</dt><dd>5 cl</dd><dt>Prezzo</dt><dd class="price">10 €</dd></dl>`)};
+const RM=document.getElementById('rm');
+RM.addEventListener('click',e=>{const a=e.target.closest('article');if(a)openR(+a.dataset.i)});
+RM.addEventListener('keydown',e=>{const a=e.target.closest('article');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openR(+a.dataset.i)}});
+
+
+const cfd=[["Caffè", "Dal banco, corto o lungo come piace a te", [["CAFFÈ ESPRESSO", "Lavazza, corto o lungo a piacere", "1,20 €"], ["CAFFÈ MACCHIATO", "Con una nuvola di latte, caldo o freddo", "1,20 €"], ["DECAFFEINATO", "Lavazza", "1,40 €"], ["CAFFÈ CORRETTO", "Con grappa, sambuca o il liquore che preferisci", "1,50 €"], ["CAFFÈ AL GINSENG", "Eraclea", "1,80 €"], ["MAROCCHINO", "Espresso, cacao, topping al cioccolato o Nutella, schiuma di latte", "2 €"]]], ["Con il latte", "Per la colazione e non solo", [["CAPPUCCINO", "", "1,50 €"], ["LATTE MACCHIATO", "", "1,50 €"], ["CAFFELLATTE", "", "1,50 €"], ["LATTE CALDO", "", "1,50 €"]]], ["Cioccolata e shakerato", "D'inverno e d'estate", [["CIOCCOLATA CALDA", "Densa, anche con panna", "1,50 €"], ["CAFFÈ SHAKERATO", "Espresso, ghiaccio e zucchero, shakerati · corretto al Baileys + 0,30 €", "1,50 €"]]], ["Tè e tisane", "", ["TÈ", 3, "3 €"]], ["Paste e dolci", "Croissant e lievitati", ["CROISSANT", 3, "1,50 €"]]];
+const bbd=[["Bibite", "", [["ACQUA NATURALE", "", "1 €"], ["ACQUA FRIZZANTE", "", "1 €"], ["COCA-COLA", "", "2,50 €"], ["COCA-COLA ZERO", "", "2,50 €"], ["COCA-COLA ZERO ZERO", "Senza zuccheri e senza caffeina", "2,50 €"], ["FANTA", "", "2,50 €"], ["ORANSODA", "", "2,50 €"], ["LEMONSODA", "", "2,50 €"], ["SPRITE", "", "2,50 €"], ["ARANCIATA AMARA", "", "2,50 €"], ["ESTATHÉ PESCA", "", "2,50 €"], ["ESTATHÉ LIMONE", "", "2,50 €"], ["LIPTON PESCA", "", "2,50 €"], ["LIPTON LIMONE", "", "2,50 €"], ["LIPTON TÈ VERDE", "", "2,50 €"], ["RED BULL", "", "3 €"], ["SCHWEPPES POMPELMO ROSA", "Soda al pompelmo rosa", "3 €"], ["GINGER ALE", "Frizzante, allo zenzero, più delicata", "3 €"], ["SCHWEPPES GINGER BEER", "Speziata, allo zenzero", "3 €"], ["FEVER-TREE PINK GRAPEFRUIT", "Soda al pompelmo rosa", "3,50 €"]]], ["Aperitivi in bottiglia", "Pronti da bere, con o senza alcol", [["CRODINO", "Analcolico", "2,50 €"], ["SANBITTÈR", "Analcolico", "2,50 €"], ["APEROL SODA", "", "2,50 €"], ["CAMPARI SODA", "", "3 €"]]], ["Succhi di frutta", "", [["PERA", "", "2,50 €"], ["PESCA", "", "2,50 €"], ["PESCA E MANGO", "", "2,50 €"], ["ANANAS", "", "2,50 €"], ["ACE", "", "2,50 €"], ["MELA E KIWI", "", "2,50 €"], ["MELOGRANO", "", "3 €"], ["COCCO", "", "3 €"]]], ["Birre in bottiglia", "", [["NASTRO AZZURRO", "20 cl", "2 €"], ["CORONITA EXTRA", "21 cl", "2,50 €"], ["HEINEKEN", "33 cl", "2,50 €"], ["HEINEKEN 0.0", "Analcolica · 33 cl", "2,50 €"], ["BECK'S", "33 cl", "2,50 €"], ["HB ORIGINAL", "33 cl", "3 €"], ["BUD", "33 cl", "3 €"], ["WARSTEINER", "33 cl", "3 €"], ["LÖWENBRÄU", "33 cl", "3 €"], ["FRANZISKANER", "Weissbier · 50 cl", "4,50 €"]]], ["Birre alla spina", "Lista in arrivo", ["BIRRA ALLA SPINA", 2, "5 €"]]];
+const amd=[["Amari", "Liscio o con ghiaccio", [["MONTENEGRO", "", "3 €"], ["AVERNA", "", "3 €"], ["RAMAZZOTTI", "", "3 €"], ["CYNAR", "", "3 €"], ["AMARO DEL CAPO", "", "3 €"], ["JÄGERMEISTER", "", "3 €"], ["FERNET-BRANCA", "", "3 €"], ["BRANCAMENTA", "", "3 €"], ["PETRUS", "", "3 €"]]], ["Liquori", "Anche dalla Sardegna", [["MIRTO", "Rosso o bianco", "3 €"], ["LIMONCINO", "", "3 €"], ["SAMBUCA", "", "3 €"]]], ["Creme", "Dolci, da fine pasto", [["BAILEYS", "", "3 €"], ["CREMA DI LIMONE", "", "3 €"], ["DISARONNO VELVET", "Crema all'amaretto di Saronno", "3,50 €"]]], ["Grappe", "Liscia o nel caffè", [["NARDINI BIANCA", "", "3 €"], ["903 BARRICATA", "", "3 €"]]]];
+const cardH=([t,sb,it],pp)=>{const L=Array.isArray(it[0])?it:Array.from({length:it[1]},()=>[it[0],'Descrizione',it[2]]);return `<section><h3>${t}</h3>${sb?`<p class="sub">${sb}</p>`:''}${L.map(([n,d,pr])=>`<div class="r"><div><b>${n}</b>${d?`<span class="ds">${d}</span>`:''}</div>${pp||(pr&&pr[0]==='<'?pr:`<span class="price">${pr}</span>`)}</div>`).join('')}</section>`};
+document.getElementById('cf').innerHTML=cfd.map(x=>cardH(x)).join('');
+const COLL=['Bibite','Aperitivi in bottiglia','Succhi di frutta'];
+const cardC=([t,sb,it],k)=>{const L=Array.isArray(it[0])?it:[];return `<section class="col"><button class="tg" aria-expanded="false" aria-controls="cb${k}"><h3>${t}<span class="n">${L.length} voci</span></h3><span class="ch" aria-hidden="true"></span></button><div class="cb" id="cb${k}"><div>${sb?`<p class="sub">${sb}</p>`:''}${L.map(([n,d,pr])=>`<div class="r"><div><b>${n}</b>${d?`<span class="ds">${d}</span>`:''}</div><span class="price">${pr}</span></div>`).join('')}</div></div></section>`};
+const BB=document.getElementById('bb');
+BB.innerHTML=bbd.map((x,k)=>COLL.includes(x[0])?cardC(x,k):cardH(x)).join('');
+BB.addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b)return;const s=b.closest('.col');const o=s.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+document.getElementById('am').innerHTML=amd.map(x=>cardH(x)).join('');
+const vpp='<span class="pp"><span><span class="price">6 €</span><small>calice</small></span><span><span class="price">28 €</span><small>bottiglia</small></span></span>';
+const vbo='<span class="pp"><span><span class="price">50 €</span><small>bottiglia</small></span></span>';
+const vnd=[
+ ["Vini bianchi","Al calice o in bottiglia",[["BLU","Santa Maria La Palma · Vermentino di Sardegna DOC",vpp],["KARMIS","Contini · IGT Tharros",vpp],["SPÈRA","Siddùra · Vermentino di Gallura DOCG",vpp],["LINTÓRI","Capichera · Vermentino di Sardegna DOC",vpp],["SCIALA","Surrau · Vermentino di Gallura Superiore DOCG",vpp],["STELLATO","Pala · Vermentino di Sardegna DOC · leggermente frizzante",vpp],["RUINAS","Depperu · Colli del Limbara IGT · leggermente frizzante",vpp],["MAÌA","Siddùra · Vermentino di Gallura Superiore DOCG",vpp],["VIGN'ANGENA","Capichera · Vermentino di Gallura Superiore DOCG",vpp],["CAPICHERA","Capichera · Vermentino di Gallura Superiore DOCG",vpp]]],
+ ["Vini rossi","Al calice o in bottiglia",[["DIMONIOS RISERVA","Sella & Mosca · Cannonau di Sardegna Riserva DOC",vpp],["BUIO","Mesa · Carignano del Sulcis DOC",vpp],["HERCULIS","Tenuta Asinara · Isola dei Nuraghi IGT",vpp],["LIÀNTI","Capichera · Isola dei Nuraghi IGT",vpp],["ASSAJÈ","Capichera · Isola dei Nuraghi IGT",vpp]]],
+ ["Bollicine","Akènta anche al calice",[["AKÈNTA","Santa Maria La Palma · Spumante brut",vpp],["AKÈNTA ROSÉ","Santa Maria La Palma · Spumante rosé",vpp],["FERRARI PERLÉ","Trento DOC",vbo],["VEUVE CLICQUOT","Champagne brut",vbo],["MOËT & CHANDON IMPÉRIAL","Champagne brut",vbo],["BELLAVISTA ALMA ASSEMBLAGE 3","Franciacorta DOCG",vbo]]]];
+document.getElementById('vn').innerHTML=vnd.map(x=>cardH(x)).join('');
+const wkd=[["Scotch","Scozia",["WHISKY",2,"6 €"]],["Irish","Irlanda",["WHISKY",2,"6 €"]],["Bourbon","Stati Uniti",["WHISKY",2,"6 €"]],["Giapponese","Giappone",["WHISKY",2,"8 €"]]];
+document.getElementById('wk').innerHTML=wkd.map(x=>cardH(x)).join('');
+document.getElementById('vk').innerHTML=[["Vodka","Liscia o con ghiaccio",["VODKA",4,"5 €"]]].map(x=>cardH(x)).join('');
+
+const marcaEsauriti=()=>document.querySelectorAll('#shelf .bt, #rm article').forEach(el=>{const n=(el.getAttribute('aria-label')||'').replace(': apri la scheda','');if(ESAURITI.includes(n)&&!el.classList.contains('off')){el.classList.add('off');const h=el.querySelector('h3');h.insertAdjacentHTML('afterend','<span class="na">Al momento non disponibile</span>')}});
+marcaEsauriti();
+/* voce attiva nel menu in alto */
+const links=[...document.querySelectorAll('#nav a')];
+const MB=document.getElementById('mb'),NV=document.getElementById('nav'),MC=document.getElementById('mcur');
+const setNav=o=>{NV.hidden=!o;MB.setAttribute('aria-expanded',o);if(o)setSub(!!document.querySelector('#dsub a.on'))};
+MB.addEventListener('click',()=>{const o=NV.hidden;setNav(o);if(o){NV.classList.remove('up');const b=MB.getBoundingClientRect();if(innerHeight-b.bottom<NV.offsetHeight+16&&b.top>innerHeight-b.bottom)NV.classList.add('up')}});
+const GD=document.getElementById('gd'),DS=document.getElementById('dsub');
+const setSub=o=>{DS.hidden=!o;GD.setAttribute('aria-expanded',o)};
+GD.addEventListener('click',()=>setSub(DS.hidden));
+NV.addEventListener('click',e=>{if(e.target.closest('a'))setNav(false)});
+document.addEventListener('click',e=>{if(!NV.hidden&&!e.target.closest('nav'))setNav(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!NV.hidden){setNav(false);MB.focus()}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const a=links.find(a=>a.classList.contains('on'));if(a){const d=!!a.closest('#dsub');GD.classList.toggle('on',d);MC.textContent=d?'Distillati · '+a.textContent:a.textContent}}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+}
+</script>
+<script>
+(()=>{const now=new Date(),A=new Date(2026,11,27),B=new Date(2027,0,3);
+if(now<A||now>=B||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const h=document.querySelector('.hero');if(!h)return;
+const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');
+c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2';
+h.appendChild(c);const x=c.getContext('2d');let W,H,dpr=Math.min(devicePixelRatio||1,2);
+const fit=()=>{W=h.clientWidth;H=h.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};fit();
+const cols=['255,226,160','227,194,127','255,245,220','201,160,88'];const P=[];
+const burst=(bx,by,n,sp)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(.35+Math.random()*.65);
+P.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.55+Math.random()*.35,c:cols[i%4],px:bx,py:by})}};
+const kam=(bx,by,n,sp)=>{for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.08,v=sp*(.85+Math.random()*.15);
+P.push({k:1,x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:1.45+Math.random()*.3,c:i%3?'255,214,140':'255,236,190',t:[]})}
+P.push({f:1,x:bx,y:by,l:1})};
+const plan=[[.22,.34,0],[.78,.3,320],[.18,.5,1450],[.84,.47,1700],[.3,.16,2150],[.7,.14,2400],[.12,.28,2950],[.88,.3,3150]];
+const K=1.5;plan.forEach(([fx,fy,t])=>setTimeout(()=>burst(W*fx,H*fy,85,Math.min(W,H)*.5),t*K));
+setTimeout(()=>kam(W*.5,H*.24,130,Math.min(W,H)*.85),700*K);
+const num=()=>{const S=Math.min(W*.42,H*.16),o=document.createElement('canvas'),ox=o.getContext('2d');
+o.width=Math.ceil(S*2.6);o.height=Math.ceil(S*1.2);ox.fillStyle='#fff';ox.textAlign='center';ox.textBaseline='middle';
+ox.font='600 '+Math.round(S)+'px "Cormorant Garamond",Georgia,serif';ox.fillText('2027',o.width/2,o.height/2);
+const d=ox.getImageData(0,0,o.width,o.height).data,st=Math.max(3,Math.round(S/38)),cx=W*.5-o.width/2,cy=H*.15-o.height/2;
+for(let yy=0;yy<o.height;yy+=st)for(let xx=0;xx<o.width;xx+=st)if(d[(yy*o.width+xx)*4+3]>128){
+const sx=W*.5+(Math.random()-.5)*W*.2,sy=H*.55+Math.random()*H*.1;
+P.push({n:1,sx,sy,tx:cx+xx,ty:cy+yy,x:sx,y:sy,a:0,w:.75+Math.random()*.5,ph:Math.random()*6.28})}};
+setTimeout(num,3300*K);
+let last=performance.now(),start=last;
+const tick=t=>{const dt=Math.min(.05,(t-last)/1000)/K;last=t;x.clearRect(0,0,W,H);x.lineCap='round';
+const el=(t-start)/K;for(let i=P.length-1;i>=0;i--){const p=P[i];
+if(p.n){p.a=Math.min(1,p.a+dt/p.w);const e=1-Math.pow(1-p.a,3);p.x=p.sx+(p.tx-p.sx)*e;p.y=p.sy+(p.ty-p.sy)*e;
+const fade=el>6200?Math.max(0,1-(el-6200)/900):1;if(fade<=0){P.splice(i,1);continue}
+const tw=.55+.45*Math.sin(el/90+p.ph);x.fillStyle='rgba(255,'+(222+Math.round(tw*25))+','+(150+Math.round(tw*60))+','+(fade*(.35+.65*e)*tw).toFixed(3)+')';
+const z=p.a<1?2.2:1.7;x.fillRect(p.x-z/2,p.y-z/2,z,z);continue}
+if(p.f){p.l-=dt*3;if(p.l<=0){P.splice(i,1);continue}const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,Math.min(W,H)*.35);
+g.addColorStop(0,'rgba(255,230,170,'+(p.l*.45).toFixed(3)+')');g.addColorStop(1,'rgba(255,230,170,0)');x.fillStyle=g;x.fillRect(0,0,W,H);continue}
+if(p.k){p.t.push(p.x,p.y);if(p.t.length>110)p.t.splice(0,2);
+p.vx*=Math.pow(.2,dt);p.vy=p.vy*Math.pow(.2,dt)+48*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt/p.d/2.6;
+if(p.l<=0){P.splice(i,1);continue}const T=p.t,m=T.length/2;
+for(let j=1;j<m;j++){const q=j/m;x.strokeStyle='rgba('+p.c+','+(Math.min(1,p.l*1.3)*q*q*.95).toFixed(3)+')';x.lineWidth=.5+q*2;
+x.beginPath();x.moveTo(T[2*j-2],T[2*j-1]);x.lineTo(T[2*j],T[2*j+1]);x.stroke()}
+if(Math.random()<.35){x.fillStyle='rgba(255,250,230,'+p.l.toFixed(3)+')';x.fillRect(p.x-1,p.y-1,2.2,2.2)}
+if(m>3&&Math.random()<.25){const r=Math.floor(Math.random()*(m-1));x.fillStyle='rgba(255,240,200,'+(p.l*.8).toFixed(3)+')';x.fillRect(T[2*r]-.8,T[2*r+1]-.8,1.6,1.6)}
+continue}
+p.px=p.x;p.py=p.y;p.vx*=Math.pow(.18,dt);p.vy=p.vy*Math.pow(.18,dt)+90*dt;
+p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt/p.d/2.2;if(p.l<=0){P.splice(i,1);continue}
+x.strokeStyle='rgba('+p.c+','+(p.l*.95).toFixed(3)+')';x.lineWidth=2.2;x.beginPath();x.moveTo(p.px,p.py);x.lineTo(p.x,p.y);x.stroke()}
+if(t-start<7300*K)requestAnimationFrame(tick);else c.remove()};requestAnimationFrame(tick)})();
+</script>
+<script>
+(()=>{if(APERTO)return;const lg=document.querySelector('.hero img');let n=0,t=0;
+lg.addEventListener('click',()=>{const now=Date.now();if(now-t>1500)n=0;t=now;if(++n>=10){n=0;const on=document.body.classList.toggle('teaser');
+try{on?sessionStorage.removeItem('tribeVedi'):sessionStorage.setItem('tribeVedi','1')}catch(e){}window.scrollTo(0,0)}})})();
+</script>
+</body>
+</html>
