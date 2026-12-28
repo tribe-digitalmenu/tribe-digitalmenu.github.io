@@ -469,7 +469,7 @@ document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
 /* ===== FUOCHI D'ARTIFICIO =====
    true = accesi (kamuro, fuochi ai lati e scritta 2027, solo dal 27 dicembre al 2 gennaio).
    false = spenti. L'animazione resta salvata qui sotto. */
-const FUOCHI=false;
+const FUOCHI=true;
 (()=>{const now=new Date(),A=new Date(2026,11,27),B=new Date(2027,0,3);
 if(!FUOCHI||now<A||now>=B||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const h=document.querySelector('.hero');if(!h)return;
