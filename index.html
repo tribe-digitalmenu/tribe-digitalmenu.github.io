@@ -325,7 +325,7 @@ footer img{width:140px;opacity:.85;margin-bottom:16px}
    Per rimetterle disponibili, cancella il nome. */
 const ESAURITI=[];
 /* ===== ULTIME BOTTIGLIE =====
-   Gin che si vendono fino a esaurimento: mostrano l'etichetta "Ultime bottiglie".
+   Gin che si vendono fino a esaurimento: mostrano l'etichetta "Limited".
    Quando una bottiglia finisce, si toglie dalla lista gin (o si mette in ESAURITI). */
 const ULTIME=["AGAPIMÙ","GINIU","HENDRICK'S FLORA ADORA","HENDRICK'S NEPTUNIA","LACUM","NANNEDDU","XIBAL"];
 /* ===== FOTO DELLE BOTTIGLIE =====
@@ -394,7 +394,7 @@ const gin=[["ADAMUS", "Floreale e fruttato, con uva Baga", "Portogallo", "Bairra
 const PROF={"Classici": ["BOMBAY SAPPHIRE", "BULLDOG", "NO. 3", "DEL PROFESSORE MONSIEUR"], "Agrumati": ["AGAPIMÙ", "ETSU ORIGINAL", "KI NO BI", "LE TRIBUTE", "MALFY ROSA", "MARCATI ARANCIA ROSSA", "HENDRICK'S NEPTUNIA", "NIKKA COFFEY GIN", "PORCELAIN MANDARIN", "TANQUERAY NO. TEN"], "Floreali": ["ADAMUS", "HENDRICK'S", "HENDRICK'S FLORA ADORA", "ILLUSIONIST", "J.ROSE"], "Erbacei e mediterranei": ["ALKKEMIST", "ELEPHANT", "GENESI", "GINIU", "GIN MARE", "MONKEY 47", "NANNEDDU", "PORTOFINO", "VESUVIUS MAGMA"], "Speziati": ["DEL PROFESSORE CROCODILE", "DEL PROFESSORE À LA MADAME", "LACUM", "TAURUS", "XIBAL"], "Fruttati": ["AMUERTE GREEN", "CUBICAL MANGO", "EDINBURGH RASPBERRY", "SHORI"]};
 const gOf=n=>Object.keys(PROF).find(k=>PROF[k].includes(n))||'Altri';
 const card=([n,d,co,zo,st,bo,ab,sc,sp,g,l,c,ill],i)=>
- `<button class="bt${ill?' ill':''}" data-i="${i}" data-g="${gOf(n)}" aria-label="${n}: apri la scheda">${fotoOr(n,bottle(sp,g,l,c,ill))}<p class="or">${co}</p><h3>${n}</h3>${ULTIME.includes(n)?'<span class="ub">Ultime bottiglie</span>':''}<p class="d">${d}</p><span class="price">10 €</span><span class="more">Scheda completa ›</span></button>`;
+ `<button class="bt${ill?' ill':''}" data-i="${i}" data-g="${gOf(n)}" aria-label="${n}: apri la scheda">${fotoOr(n,bottle(sp,g,l,c,ill))}<p class="or">${co}</p><h3>${n}</h3>${ULTIME.includes(n)?'<span class="ub">Limited</span>':''}<p class="d">${d}</p><span class="price">10 €</span><span class="more">Scheda completa ›</span></button>`;
 {const groups=Object.keys(PROF);
  document.getElementById('shelf').innerHTML=groups.map(k=>{const L=gin.map((x,i)=>[x,i]).filter(([x])=>gOf(x[0])===k);
   return `<h3 class="sg" data-g="${k}">${k}<span>${L.length}</span></h3>`+L.map(([x,i])=>card(x,i)).join('')}).join('');
@@ -418,7 +418,7 @@ SI.addEventListener('scroll',chkEnd,{passive:true});
 const closeS=()=>{S.classList.remove('on');last&&last.focus()};
 const openG=i=>{const [n,d,co,zo,st,bo,ab,sc,sp,g,l,c,ill,na,pa,fi,to,ga,src]=gin[i];
  const deg=[['Naso',na],['Palato',pa],['Finale',fi]].filter(x=>x[1]);
- openS(ill&&FOTO[n]?`<div class="ilw"><img class="ft" src="${FOTO[n]}" alt="Bottiglia di ${n}"><img class="gl" src="img/illusionist-glass.png" alt="Bicchiere di gin tonic"></div>`:fotoOr(n,bottle(sp,g,l,c,ill)),`<p class="co">${co}${zo?' · '+zo:''}</p><h3>${n}</h3>${ULTIME.includes(n)?'<span class="ub">Ultime bottiglie</span>':''}<p class="d">${d}.</p>${ill?'<button class="tb" id="tb">Aggiungi la tonica</button>':''}`,`<p class="sc">${sc}</p>${deg.length?`<h4>Degustazione</h4><dl>${deg.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`:''}<div class="gt"><h4>Il nostro gin tonic</h4><dl><dt>Tonica consigliata</dt><dd>${to}</dd><dt>Guarnizione</dt><dd>${ga}</dd></dl></div><h4>Scheda tecnica</h4><dl><dt>Stile</dt><dd>${st}</dd><dt>Botaniche</dt><dd>${bo}</dd>${ab?`<dt>Gradazione</dt><dd>${ab}</dd>`:''}<dt>Dose</dt><dd>5 cl</dd><dt>Prezzo</dt><dd class="price">10 €</dd><dt>Tonica</dt><dd>a parte${tp(to)?', '+tp(to):''}</dd></dl>`,
+ openS(ill&&FOTO[n]?`<div class="ilw"><img class="ft" src="${FOTO[n]}" alt="Bottiglia di ${n}"><img class="gl" src="img/illusionist-glass.png" alt="Bicchiere di gin tonic"></div>`:fotoOr(n,bottle(sp,g,l,c,ill)),`<p class="co">${co}${zo?' · '+zo:''}</p><h3>${n}</h3>${ULTIME.includes(n)?'<span class="ub">Limited</span>':''}<p class="d">${d}.</p>${ill?'<button class="tb" id="tb">Aggiungi la tonica</button>':''}`,`<p class="sc">${sc}</p>${deg.length?`<h4>Degustazione</h4><dl>${deg.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`:''}<div class="gt"><h4>Il nostro gin tonic</h4><dl><dt>Tonica consigliata</dt><dd>${to}</dd><dt>Guarnizione</dt><dd>${ga}</dd></dl></div><h4>Scheda tecnica</h4><dl><dt>Stile</dt><dd>${st}</dd><dt>Botaniche</dt><dd>${bo}</dd>${ab?`<dt>Gradazione</dt><dd>${ab}</dd>`:''}<dt>Dose</dt><dd>5 cl</dd><dt>Prezzo</dt><dd class="price">10 €</dd><dt>Tonica</dt><dd>a parte${tp(to)?', '+tp(to):''}</dd></dl>`,
  ()=>{const tb=document.getElementById('tb');if(tb){document.getElementById('shb').classList.add('illw');tb.onclick=()=>{const b=document.getElementById('shb');const m=b.classList.toggle('mix');tb.textContent=m?'Togli la tonica':'Aggiungi la tonica'}}});};
 document.getElementById('shelf').addEventListener('click',e=>{const b=e.target.closest('.bt');if(b)openG(+b.dataset.i)});
 S.addEventListener('click',e=>{if(e.target===S||e.target.id==='shx')closeS()});
