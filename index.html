@@ -15,7 +15,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,sy
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0;line-height:1.05}
 .band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
 .wrap{max-width:1100px;margin:0 auto}
-.price{font-family:Montserrat,sans-serif;font-weight:500;color:var(--gold);white-space:nowrap;font-size:15px}
+.price{font-family:Montserrat,sans-serif;font-weight:600;color:var(--gold);white-space:nowrap;font-size:18px;letter-spacing:.02em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -431,7 +431,7 @@ S.addEventListener('click',e=>{if(e.target===S||e.target.id==='shx')closeS()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&S.classList.contains('on'))closeS()});
 
 /* Prezzi toniche: Schweppes 2,50 · linea Fever-Tree 3,50 · Le Tribute 4 */
-const tp=n=>{n=n.toUpperCase();return n.includes('SCHWEPPES')?'2,50':n.includes('TRIBUTE')?'4':n.includes('FEVER')?'3,50':''};
+const tp=n=>{n=n.toUpperCase();return n.includes('SCHWEPPES')?'2,50':n.includes('TRIBUTE')?'4,00':n.includes('FEVER')?'3,50':''};
 const tn=[["SCHWEPPES CLASSICA","Secca e tradizionale",4],["FEVER-TREE INDIAN","Pulita ed equilibrata",3],["FEVER-TREE MEDITERRANEAN","Erbacea e delicata",3],["FEVER-TREE LIGHT","Leggera e poco dolce",4],["LE TRIBUTE TONIC","Agrumata e vivace",2]];
 document.getElementById('tn').innerHTML=tn.map(([n,d,k])=>`<article><h3>${n}</h3><p>${d}</p><span class="price">${tp(n)}</span></article>`).join('');
 
@@ -487,6 +487,10 @@ document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
 }
 </script>
 <script>
+/* ===== PREZZI CON I DECIMALI =====
+   I prezzi tondi si mostrano con ",00" (3 diventa 3,00). Vale anche per le schede che si aprono. */
+(()=>{const f=r=>r.querySelectorAll('.price').forEach(e=>{const t=e.textContent.trim();if(/^\d+$/.test(t))e.textContent=t+',00'});
+f(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches('.price'))f(n.parentNode||n);else f(n)}}))).observe(document.body,{childList:true,subtree:true});})();
 /* ===== LOGO CHE SVANISCE SCORRENDO =====
    Scendendo, logo e frase si alzano piano, rimpiccioliscono e svaniscono. */
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
