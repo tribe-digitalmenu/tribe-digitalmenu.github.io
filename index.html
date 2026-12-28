@@ -487,6 +487,16 @@ document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
 }
 </script>
 <script>
+/* ===== LOGO CHE SVANISCE SCORRENDO =====
+   Scendendo, logo e frase si alzano piano, rimpiccioliscono e svaniscono. */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const h=document.querySelector('.hero'),el=h&&h.querySelector(':scope>div'),cue=h&&h.querySelector('.cue');if(!el)return;
+el.style.willChange='opacity,transform';let tk=false;
+const up=()=>{tk=false;if(document.body.classList.contains('teaser')){el.style.opacity='';el.style.transform='';return}
+const r=Math.min(Math.max(scrollY/(h.offsetHeight*.65),0),1);
+el.style.opacity=(1-r).toFixed(3);el.style.transform=`translateY(${(scrollY*.35).toFixed(1)}px) scale(${(1-r*.08).toFixed(3)})`;
+if(cue)cue.style.opacity=Math.max(0,1-r*3).toFixed(3)};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(up)}},{passive:true});up();})();
 /* ===== FUOCHI D'ARTIFICIO =====
    true = accesi (kamuro, fuochi ai lati e scritta 2027, solo dal 27 dicembre al 2 gennaio).
    false = spenti. L'animazione resta salvata qui sotto. */
