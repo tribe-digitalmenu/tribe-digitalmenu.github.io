@@ -40,6 +40,11 @@ body.teaser .hero small,body.teaser .cue{display:none}
 body.teaser .soon{display:block;margin-top:26px}
 .soon b{display:block;font:500 13px Montserrat,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
 .soon span{display:block;margin-top:10px;color:var(--mute);font-size:14px}
+.cd{margin:22px auto 2px;max-width:340px}.cd[hidden]{display:none}.cd .cdl{margin:0 0 10px;font:500 11px Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.cdu{display:flex;justify-content:center;gap:8px}.cdu div{min-width:64px;padding:10px 6px 8px;border:1px solid rgba(227,194,127,.28);border-radius:12px;background:rgba(227,194,127,.04)}
+.cdu b{display:block;font:500 30px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:0;text-transform:none;color:var(--gold);font-variant-numeric:tabular-nums}
+.cdu i{display:block;margin-top:5px;font:400 10px Montserrat,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.cd.fatto .cdu{display:none}.cd.fatto .cdl{font:500 italic 26px "Cormorant Garamond",Georgia,serif;letter-spacing:0;text-transform:none;color:var(--gold)}
 </style>
 
 <style>
@@ -103,7 +108,7 @@ background:radial-gradient(ellipse 70% 55% at 50% 38%,#2a2114 0%,#14110d 55%,var
     <svg class="orn" viewBox="0 0 180 18" aria-hidden="true"><path d="M0 9H70M110 9H180" stroke="#a8843f" stroke-width="1"/><path d="M90 1l8 8-8 8-8-8z" fill="none" stroke="#e3c27f"/><circle cx="90" cy="9" r="2" fill="#e3c27f"/></svg>
     <small>La carta completa</small>
 <button class="st fw" type="button" id="vt-op"><span class="fz"><span id="vt-fzt">Accendi la festa</span></span><b>Stasera al TRIBE</b>L’inaugurazione · dalle 16:30</button>
-    <div class="soon"><b>Manca poco</b><span>La carta completa arriva con l'apertura.</span><a class="ig" href="https://www.instagram.com/thetribe.uri/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>@thetribe.uri</a></div>
+    <div class="soon"><b>Manca poco</b><span>La carta completa arriva con l'apertura.</span><div class="cd" id="cd" hidden aria-live="off"><p class="cdl" id="cdl">Al 2027 mancano</p><div class="cdu" id="cdu"><div><b id="cdD">0</b><i>giorni</i></div><div><b id="cdH">00</b><i>ore</i></div><div><b id="cdM">00</b><i>minuti</i></div><div><b id="cdS">00</b><i>secondi</i></div></div></div><a class="ig" href="https://www.instagram.com/thetribe.uri/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>@thetribe.uri</a></div>
   </div>
   <span class="cue">Scorri ↓</span>
 </header>
@@ -619,9 +624,18 @@ addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(up)}},{pass
 /* ===== FUOCHI D'ARTIFICIO =====
    true = accesi (kamuro, fuochi ai lati e scritta 2027, solo dal 27 dicembre al 2 gennaio).
    false = spenti. L'animazione resta salvata qui sotto. */
-const FUOCHI=false;
-(()=>{const now=new Date(),A=new Date(2026,11,27),B=new Date(2027,0,3);
-if(!FUOCHI||now<A||now>=B||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const FUOCHI=true;
+/* Conto alla rovescia fino alla mezzanotte del 1° gennaio 2027 (ora italiana).
+   Allo scoccare partono i fuochi; poi ripartono a ogni apertura della carta fino a tutto il 2 gennaio. */
+(()=>{const MZ=Date.UTC(2026,11,31,23,0,0),FINE=Date.UTC(2027,0,2,23,0,0);if(!FUOCHI||Date.now()>=FINE)return;
+const cd=document.getElementById('cd');const RMf=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fatto=()=>{if(cd){cd.hidden=false;cd.classList.add('fatto');document.getElementById('cdl').textContent='Buon 2027 dal TRIBE'}};
+if(Date.now()>=MZ){fatto();if(!RMf)boom();return}
+if(!cd)return;cd.hidden=false;const z=n=>String(n).padStart(2,'0');let iv;
+const up=()=>{const r=MZ-Date.now();if(r<=0){clearInterval(iv);fatto();if(!RMf)boom();return}
+const t=Math.floor(r/1000);document.getElementById('cdD').textContent=Math.floor(t/86400);document.getElementById('cdH').textContent=z(Math.floor(t/3600)%24);document.getElementById('cdM').textContent=z(Math.floor(t/60)%60);document.getElementById('cdS').textContent=z(t%60)};
+up();iv=setInterval(up,1000)})();
+function boom(){
 const h=document.querySelector('.hero');if(!h)return;
 const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');
 c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2';
@@ -664,7 +678,7 @@ continue}
 p.px=p.x;p.py=p.y;p.vx*=Math.pow(.18,dt);p.vy=p.vy*Math.pow(.18,dt)+90*dt;
 p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt/p.d/2.2;if(p.l<=0){P.splice(i,1);continue}
 x.strokeStyle='rgba('+p.c+','+(p.l*.95).toFixed(3)+')';x.lineWidth=2.2;x.beginPath();x.moveTo(p.px,p.py);x.lineTo(p.x,p.y);x.stroke()}
-if(t-start<7300*K)requestAnimationFrame(tick);else c.remove()};requestAnimationFrame(tick)})();
+if(t-start<7300*K)requestAnimationFrame(tick);else c.remove()};requestAnimationFrame(tick)}
 </script>
 <script>
 (()=>{if(APERTO)return;const lg=document.querySelector('.hero .orn');lg.style.touchAction='manipulation';let n=0,t=0;
