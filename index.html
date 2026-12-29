@@ -25,6 +25,8 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0
    false = si vede solo la copertina con "Manca poco." (per la bio prima dell'apertura).
    true  = carta completa. Il giorno dell'apertura basta mettere true. */
 const APERTO=false;
+// Vetrina della serata: cerchio «Stasera», invito e barra «Psst… ti aspettiamo». Si accende il giorno della serata.
+const VETRINA_ATTIVA=false;
 if(!APERTO){let sv=false;try{sv=sessionStorage.getItem('tribeVedi')==='1'}catch(e){}if(!sv)document.body.classList.add('teaser')}
 </script>
 <style>
@@ -56,16 +58,60 @@ background:radial-gradient(ellipse 70% 55% at 50% 38%,#2a2114 0%,#14110d 55%,var
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(to bottom,rgba(11,10,9,0),var(--bg,#0b0a09));pointer-events:none;z-index:1}
 .hero>div{position:relative;z-index:2}.hero .cue{z-index:2}
 </style>
+<style>.tl{list-style:none;margin:0;padding:0;border-left:1px solid rgba(227,194,127,.35);margin-left:10px;text-align:left}
+.tl li{position:relative;padding:0 0 20px 22px}.tl li:last-child{padding-bottom:4px}
+.tl li::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;transform:rotate(45deg);border:1px solid #e3c27f;background:#0b0a09}
+.tl b{display:block;font:500 11px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e3c27f}
+.tl span{display:block;font:500 21px/1.25 "Cormorant Garamond",serif;color:#f1e6cf;margin-top:3px}
+.tl em{display:block;font-style:normal;color:#a89d8b;font-size:13.5px;margin-top:2px}.inv .vfr{position:relative;border:1px solid rgba(227,194,127,.55);padding:8px;border-radius:4px}
+.inv .vin{border:1px solid rgba(227,194,127,.25);padding:28px 20px 24px;text-align:center;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(227,194,127,.12),transparent 70%)}
+.inv .k{font:500 11px Montserrat,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#e3c27f}
+.inv h2{font:500 clamp(40px,11vw,54px)/1 "Cormorant Garamond",serif;color:#f1e6cf;margin:14px 0 6px}
+.inv .h{font:500 13px Montserrat,sans-serif;letter-spacing:.2em;color:#cfc3ad;text-transform:uppercase}
+.inv .rule{width:120px;height:1px;margin:18px auto;background:linear-gradient(90deg,transparent,#a8843f,transparent)}
+.inv .q{font:italic 500 21px/1.3 "Cormorant Garamond",serif;color:#e3c27f;margin:16px 0 0}
+.inv .tl{max-width:300px;margin:0 auto}.vsh{position:fixed;inset:0;z-index:60;display:grid;align-items:end;justify-items:center;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .35s}
+.vsh.on{opacity:1;pointer-events:auto}
+.vsh .vpn{width:min(100%,520px);max-height:88vh;overflow:auto;background:#0e0c0a;border-top:1px solid rgba(227,194,127,.4);border-radius:22px 22px 0 0;padding:14px 16px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.vsh.on .vpn{transform:none}
+.vsh .vgr{width:44px;height:4px;border-radius:4px;background:#3a3127;margin:0 auto 12px}
+.vsh .vx{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;border:1px solid rgba(227,194,127,.4);border-radius:30px;background:none;color:#e3c27f;font:500 13px Montserrat,sans-serif}
+.st{position:relative;z-index:3;display:inline-flex;flex-direction:column;align-items:center;gap:12px;margin:54px auto 10px;background:none;border:0;cursor:pointer;color:#ede4d3;font:400 12.5px Montserrat,sans-serif}
+.st .rg{width:108px;height:108px;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,#e3c27f,#a8843f,#f3dca6,#a8843f,#e3c27f)}
+.st .rg span{display:grid;place-items:center;align-content:center;width:100%;height:100%;border-radius:50%;background:#0e0c0a;border:3px solid #0e0c0a;font:500 19px/1.05 "Cormorant Garamond",serif;color:#e3c27f;text-align:center}
+.st .rg span small{display:block;font:500 12.5px Montserrat,sans-serif;color:#ede4d3;margin-top:4px;letter-spacing:.06em}
+.st b{font-weight:500;color:#e3c27f;letter-spacing:.18em;text-transform:uppercase;font-size:11.5px}
+.st{font-size:15px}
+.st.seen .rg{background:#5a4a2e}
+@media(prefers-reduced-motion:no-preference){.st:not(.seen) .rg{animation:glow 2.4s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 30px rgba(227,194,127,.5)}}}
+.bar{position:fixed;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:6px;padding:10px 2px 10px 14px;border:1px solid rgba(227,194,127,.55);border-radius:16px;background:rgba(14,12,10,.92);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .5s;max-width:520px;margin:0 auto}
+.bar.on{transform:none}
+.bar .t{flex:1;min-width:0;font:400 13px/1.35 Montserrat,sans-serif;color:#ede4d3}.bar .t b{display:block;white-space:nowrap;font:500 10.5px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:#e3c27f;margin-bottom:2px}
+.bar .go{flex:none;min-height:42px;padding:0 19px;margin-right:6px;border:0;border-radius:30px;background:#e3c27f;color:#0b0a09;font:500 12px Montserrat}
+.bar .no{flex:none;width:34px;height:44px;border:0;background:none;color:#a89d8b;font-size:20px;line-height:1}</style>
 <header class="hero band">
   <div>
     <img src="logo.png" alt="TRIBE">
     <p>Qui, il resto può aspettare.</p>
     <svg class="orn" viewBox="0 0 180 18" aria-hidden="true"><path d="M0 9H70M110 9H180" stroke="#a8843f" stroke-width="1"/><path d="M90 1l8 8-8 8-8-8z" fill="none" stroke="#e3c27f"/><circle cx="90" cy="9" r="2" fill="#e3c27f"/></svg>
     <small>La carta completa</small>
+<button class="st" type="button" id="vt-op"><span class="rg"><span>Stasera<small>16:30</small></span></span><b>Stasera al TRIBE</b>L’inaugurazione</button>
     <div class="soon"><b>Manca poco</b><span>La carta completa arriva con l'apertura.</span><a class="ig" href="https://www.instagram.com/thetribe.uri/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>@thetribe.uri</a></div>
   </div>
   <span class="cue">Scorri ↓</span>
 </header>
+<div class="bar" id="vt-bar"><span class="t"><b>Psst… ti aspettiamo <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="vertical-align:-2px;margin-left:3px"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="#e3c27f" stroke="#e3c27f" stroke-width="1.2" stroke-linejoin="round"/></svg></b>L’inaugurazione · dalle 16:30</span><button class="go" type="button" id="vt-op2">Scopri</button><button class="no" type="button" id="vt-no" aria-label="Chiudi">×</button></div>
+<div class="vsh" id="vt-sh" role="dialog" aria-modal="true" aria-label="Inaugurazione"><div class="vpn"><div class="vgr"></div><div class="inv"><div class="vfr"><div class="vin"><span class="k">Stasera al TRIBE</span><h2>Inaugurazione</h2><span class="h">Dalle 16:30</span>
+<div class="rule"></div><ul class="tl"><li><b>16:30</b><span>Si aprono le porte</span><em>DJ set e buffet di benvenuto</em></li>
+<li><b>Il pomeriggio</b><span>Musica con i nostri DJ</span><em>Per brindare insieme, dal primo drink</em></li>
+<li><b>In serata</b><span>Live degli Scaccomatto</span><em>Il gruppo sale sul palco</em></li></ul><div class="rule"></div><p class="q">Da stasera, il resto può aspettare.</p></div></div></div><button class="vx" type="button" id="vt-cl">Torna alla carta</button></div></div>
+<script>(()=>{if(!(VETRINA_ATTIVA&&APERTO)){['vt-op','vt-bar','vt-sh'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()});return}const s=document.getElementById('vt-sh'),b=document.getElementById('vt-bar'),h=document.querySelector('.hero'),st=document.getElementById('vt-op');
+const EV='inaugurazione';const K='tribeVisto_'+EV;let seen=false,closed=false;try{seen=localStorage.getItem(K)==='1'}catch(e){}
+if(seen)st.classList.add('seen');
+const f=()=>b.classList.toggle('on',!seen&&!closed&&scrollY>h.offsetHeight*0.9);addEventListener('scroll',f,{passive:true});f();
+const open=()=>{s.classList.add('on');seen=true;st.classList.add('seen');try{localStorage.setItem(K,'1')}catch(e){}f()};
+st.onclick=open;document.getElementById('vt-op2').onclick=open;document.getElementById('vt-no').onclick=()=>{closed=true;f()};
+const c=()=>s.classList.remove('on');document.getElementById('vt-cl').onclick=c;s.onclick=e=>{if(e.target===s)c()}})()</script>
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:rgba(13,12,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
