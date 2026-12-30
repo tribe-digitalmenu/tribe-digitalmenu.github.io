@@ -28,7 +28,7 @@ const APERTO=false;
 // Vetrina della serata: cerchio «Stasera», invito e barra «Psst… ti aspettiamo». Si accende il giorno della serata.
 const VETRINA_ATTIVA=false;
 /* conteggio dei gesti su GoatCounter, senza cookie */
-const ev=(p,t)=>{try{const g=window.goatcounter;if(g&&g.count&&location.hostname==='tribe-digitalmenu.github.io')g.count({path:p.toLowerCase().replace(/\s+/g,'-'),title:t||p,event:true})}catch(e){}};
+const ev=(p,t)=>{try{const g=window.goatcounter;if(g&&g.count&&location.hostname==='tribe-digitalmenu.github.io')g.count({path:p.toLowerCase().replace(/\s+/g,'-'),title:t||p,event:true,referrer:'gesti-nella-carta'})}catch(e){}};
 if(!APERTO){let sv=false;try{sv=sessionStorage.getItem('tribeVedi')==='1'}catch(e){}if(!sv)document.body.classList.add('teaser')}
 </script>
 <style>
