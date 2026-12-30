@@ -27,6 +27,8 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0
 const APERTO=false;
 // Vetrina della serata: cerchio «Stasera», invito e barra «Psst… ti aspettiamo». Si accende il giorno della serata.
 const VETRINA_ATTIVA=false;
+/* conteggio dei gesti su GoatCounter, senza cookie */
+const ev=(p,t)=>{try{const g=window.goatcounter;if(g&&g.count&&location.hostname==='tribe-digitalmenu.github.io')g.count({path:p.toLowerCase().replace(/\s+/g,'-'),title:t||p,event:true})}catch(e){}};
 if(!APERTO){let sv=false;try{sv=sessionStorage.getItem('tribeVedi')==='1'}catch(e){}if(!sv)document.body.classList.add('teaser')}
 </script>
 <style>
@@ -122,7 +124,7 @@ const EV='inaugurazione';const K='tribeVisto_'+EV;let seen=false,closed=false;tr
 if(seen)st.classList.add('seen');
 const f=()=>b.classList.toggle('on',!seen&&!closed&&scrollY>h.offsetHeight*0.9);addEventListener('scroll',f,{passive:true});f();
 const open=()=>{s.classList.add('on');seen=true;st.classList.add('seen');try{localStorage.setItem(K,'1')}catch(e){}f()};
-const fzt=document.getElementById('vt-fzt');const mk=()=>{if(fzt)fzt.textContent='Rivedi l’invito'};if(seen)mk();let busy=false;st.onclick=()=>{if(busy)return;if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){open();mk();return}busy=true;if(window.tribeFw)tribeFw.finale(()=>{open();mk();busy=false});else{open();mk();busy=false}};document.getElementById('vt-op2').onclick=open;document.getElementById('vt-no').onclick=()=>{closed=true;f()};
+const fzt=document.getElementById('vt-fzt');const mk=()=>{if(fzt)fzt.textContent='Rivedi l’invito'};if(seen)mk();let busy=false;st.onclick=()=>{if(busy)return;if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){open();mk();return}ev('vetrina/accendi-la-festa','Vetrina: Accendi la festa');busy=true;if(window.tribeFw)tribeFw.finale(()=>{open();mk();busy=false});else{open();mk();busy=false}};document.getElementById('vt-op2').onclick=()=>{ev('vetrina/scopri','Vetrina: Scopri');open()};document.getElementById('vt-no').onclick=()=>{closed=true;f()};
 const c=()=>s.classList.remove('on');document.getElementById('vt-cl').onclick=c;s.onclick=e=>{if(e.target===s)c()}})()</script>
 <script>(()=>{if(!(VETRINA_ATTIVA&&APERTO)||!document.getElementById('vt-op'))return;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const h=document.querySelector('.hero'),st=document.getElementById('vt-op');
@@ -492,7 +494,7 @@ const vg=[
  ["MANGO DREAM","Mango, lime, zenzero, mandarino","hurr","#f6b13d"]];
 const row=([n,d,g,c,v],p,i)=>`<article><svg viewBox="0 0 64 76" aria-hidden="true">${G[g](c)}</svg><div><h3>${n}</h3><p>${d}</p>${v?`<button class="vb" aria-expanded="false" aria-controls="v${i}">${v.length} varianti ▾</button>`:''}</div><span class="price">${p}</span>${v?`<div class="vl" id="v${i}">${v.map(([a,b])=>`<div><p><b>${a}</b><span>${b}</span></p><span class="price">${p}</span></div>`).join('')}</div>`:''}</article>`;
 {let k=0;document.getElementById('ck').innerHTML=ckG.map(([t,sub,l])=>`<div class="ckg"><h3 class="ckt">${t}<span>${sub}</span></h3><div class="ck">${l.map(x=>row(x,'10',k++)).join('')}</div></div>`).join('');}
-document.getElementById('ck').addEventListener('click',e=>{const b=e.target.closest('.vb');if(!b)return;const a=b.closest('article');const o=a.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=b.textContent.replace(/[▾▴]/,o?'▴':'▾')});
+document.getElementById('ck').addEventListener('click',e=>{const b=e.target.closest('.vb');if(!b)return;const a=b.closest('article');const o=a.classList.toggle('open');b.setAttribute('aria-expanded',o);if(o){const h=a.querySelector('h3');ev('cocktail/'+(h?h.textContent:''),'Cocktail: '+(h?h.textContent:''))}b.textContent=b.textContent.replace(/[▾▴]/,o?'▴':'▾')});
 document.getElementById('vg').innerHTML=vg.map(x=>row(x,'10')).join('');
 
 /* bottiglie: forma, colore vetro, colore etichetta */
@@ -534,7 +536,7 @@ const openS=(art,head,rest,after)=>{last=document.activeElement;
  SI.className='in';SI.scrollTop=0;
  SI.innerHTML=`<button class="hd" id="hd" aria-label="Chiudi la scheda"></button><button class="x" id="shx" aria-label="Chiudi">×</button><div id="shb">${art}</div><div class="sh-h">${head}</div><div class="sh-r">${rest}</div><div class="fd" aria-hidden="true"></div>`;
  requestAnimationFrame(chkEnd);
- S.classList.add('on');{const h=SI.querySelector('.sh-h h3'),off=h&&ESAURITI.includes(h.textContent);S.classList.toggle('offs',!!off);if(off)h.insertAdjacentHTML('afterend','<span class="na">Al momento non disponibile</span>')}document.getElementById('shx').focus();after&&after();
+ S.classList.add('on');{const h=SI.querySelector('.sh-h h3');if(h)ev('scheda/'+h.textContent,'Scheda: '+h.textContent)}{const h=SI.querySelector('.sh-h h3'),off=h&&ESAURITI.includes(h.textContent);S.classList.toggle('offs',!!off);if(off)h.insertAdjacentHTML('afterend','<span class="na">Al momento non disponibile</span>')}document.getElementById('shx').focus();after&&after();
  const hd=document.getElementById('hd');let y0=null;
  hd.onclick=closeS;
  hd.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
@@ -545,7 +547,7 @@ const closeS=()=>{S.classList.remove('on');last&&last.focus()};
 const openG=i=>{const [n,d,co,zo,st,bo,ab,sc,sp,g,l,c,ill,na,pa,fi,to,ga,src,alt]=gin[i];
  const deg=[['Naso',na],['Palato',pa],['Finale',fi]].filter(x=>x[1]);
  openS(ill&&FOTO[n]?`<div class="ilw"><img class="ft" src="${FOTO[n]}" alt="Bottiglia di ${n}"><img class="gl" src="img/illusionist-glass.png" alt="Bicchiere di gin tonic"></div>`:fotoOr(n,bottle(sp,g,l,c,ill)),`<p class="co">${co}${zo?' · '+zo:''}</p><h3>${n}</h3>${ULTIME.includes(n)?'<span class="ub">Limited</span>':''}<p class="d">${d}.</p>${ill?'<button class="tb" id="tb">Aggiungi la tonica</button>':''}`,`<p class="sc">${sc}</p>${deg.length?`<h4>Degustazione</h4><dl>${deg.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`:''}<div class="gt"><h4>Il nostro gin tonic</h4><dl><dt>Tonica consigliata</dt><dd>${to}</dd>${alt?`<dt>In alternativa</dt><dd>${alt}</dd>`:''}<dt>Guarnizione</dt><dd>${ga}</dd></dl></div><h4>Scheda tecnica</h4><dl><dt>Stile</dt><dd>${st}</dd><dt>Botaniche</dt><dd>${bo}</dd>${ab?`<dt>Gradazione</dt><dd>${ab}</dd>`:''}<dt>Dose</dt><dd>5 cl</dd><dt>Prezzo</dt><dd class="price">${gp(n)}</dd><dt>Tonica</dt><dd>a parte${tp(to)?', '+tp(to):''}</dd></dl>`,
- ()=>{const tb=document.getElementById('tb');if(tb){document.getElementById('shb').classList.add('illw');tb.onclick=()=>{const b=document.getElementById('shb');const m=b.classList.toggle('mix');tb.textContent=m?'Togli la tonica':'Aggiungi la tonica'}}});};
+ ()=>{const tb=document.getElementById('tb');if(tb){document.getElementById('shb').classList.add('illw');tb.onclick=()=>{const b=document.getElementById('shb');const m=b.classList.toggle('mix');if(m)ev('tonica/'+(SI.querySelector('.sh-h h3')||{}).textContent,'Aggiunge la tonica');tb.textContent=m?'Togli la tonica':'Aggiungi la tonica'}}});};
 document.getElementById('shelf').addEventListener('click',e=>{const b=e.target.closest('.bt');if(b)openG(+b.dataset.i)});
 S.addEventListener('click',e=>{if(e.target===S||e.target.id==='shx')closeS()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&S.classList.contains('on'))closeS()});
@@ -576,7 +578,7 @@ const COLL=['Bibite','Aperitivi in bottiglia','Succhi di frutta'];
 const cardC=([t,sb,it],k)=>{const L=Array.isArray(it[0])?it:[];return `<section class="col"><button class="tg" aria-expanded="false" aria-controls="cb${k}"><h3>${t}<span class="n">${L.length} voci</span></h3><span class="ch" aria-hidden="true"></span></button><div class="cb" id="cb${k}"><div>${sb?`<p class="sub">${sb}</p>`:''}${L.map(([n,d,pr])=>`<div class="r"><div><b>${n}</b>${d?`<span class="ds">${d}</span>`:''}</div><span class="price">${pr}</span></div>`).join('')}</div></div></section>`};
 const BB=document.getElementById('bb');
 BB.innerHTML=bbd.map((x,k)=>COLL.includes(x[0])?cardC(x,k):cardH(x)).join('');
-BB.addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b)return;const s=b.closest('.col');const o=s.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+BB.addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b)return;const s=b.closest('.col');const o=s.classList.toggle('open');b.setAttribute('aria-expanded',o);if(o){const h=s.querySelector('h3,h4');ev('apre/'+(h?h.textContent:b.textContent),'Apre: '+(h?h.textContent:b.textContent))}});
 document.getElementById('am').innerHTML=amd.map(x=>cardH(x)).join('');
 const vpp='<span class="pp"><span><span class="price">6</span><small>calice</small></span><span><span class="price">28</span><small>bottiglia</small></span></span>';
 const vbo='<span class="pp"><span><span class="price">50</span><small>bottiglia</small></span></span>';
@@ -599,7 +601,7 @@ MB.addEventListener('click',()=>{const o=NV.hidden;setNav(o);if(o){NV.classList.
 const GD=document.getElementById('gd'),DS=document.getElementById('dsub');
 const setSub=o=>{DS.hidden=!o;GD.setAttribute('aria-expanded',o)};
 GD.addEventListener('click',()=>setSub(DS.hidden));
-NV.addEventListener('click',e=>{if(e.target.closest('a'))setNav(false)});
+NV.addEventListener('click',e=>{const a=e.target.closest('a');if(a){ev('menu/'+a.textContent.trim(),'Menu: '+a.textContent.trim());setNav(false)}});
 document.addEventListener('click',e=>{if(!NV.hidden&&!e.target.closest('nav'))setNav(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!NV.hidden){setNav(false);MB.focus()}});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const a=links.find(a=>a.classList.contains('on'));if(a){const d=!!a.closest('#dsub');GD.classList.toggle('on',d);MC.textContent=d?'Distillati · '+a.textContent:a.textContent}}}),{rootMargin:'-45% 0px -50% 0px'});
@@ -683,7 +685,7 @@ if(t-start<7300*K)requestAnimationFrame(tick);else c.remove()};requestAnimationF
 <script>
 (()=>{if(APERTO)return;const lg=document.querySelector('.hero .orn');lg.style.touchAction='manipulation';let n=0,t=0;
 lg.addEventListener('click',()=>{const now=Date.now();if(now-t>1500)n=0;t=now;if(++n>=15){n=0;const on=document.body.classList.toggle('teaser');
-try{on?sessionStorage.removeItem('tribeVedi'):sessionStorage.setItem('tribeVedi','1')}catch(e){}window.scrollTo(0,0)}})})();
+try{on?sessionStorage.removeItem('tribeVedi'):sessionStorage.setItem('tribeVedi','1')}catch(e){}if(!on)ev('accesso-segreto','Carta aperta con il trucco del logo');window.scrollTo(0,0)}})})();
 </script>
 <script>/* GoatCounter: conta le visite solo sul sito vero */
 if(location.hostname==='tribe-digitalmenu.github.io'){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://thetribe.goatcounter.com/count';document.body.appendChild(g)}</script>
